@@ -1,0 +1,1392 @@
+/* ==========================================================
+   KATCHSLIDES — Modern Web Presentation & Template Engine v2.0
+   Workspace: 7Katch.github.io/shared/kslides.css
+   Motion engineered following Emil Kowalski's animation
+   & choreography principles + Modern Web Guidance.
+   ========================================================== */
+
+/* ── 1. COLOR SCHEME, MOTION & DUAL-THEME TOKENS ─────────── */
+:root {
+  color-scheme: light dark;
+
+  /* Emil Kowalski Canonical Easing Tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Raw Palette: Dark "Barcelona Sunset" */
+  --ks-bg-dark: #090812;
+  --ks-bg-elev-dark: #121022;
+  --ks-surface-dark: rgba(22, 19, 38, 0.80);
+  --ks-surface-strong-dark: #19162d;
+  --ks-border-dark: rgba(251, 146, 116, 0.20);
+  --ks-border-strong-dark: rgba(251, 191, 36, 0.42);
+  --ks-text-dark: #f7f3ff;
+  --ks-text-muted-dark: #b5abc9;
+  --ks-text-soft-dark: #7d7396;
+  --ks-coral-dark: #ff6b57;
+  --ks-amber-dark: #fbbf24;
+  --ks-teal-dark: #22d3ee;
+  --ks-emerald-dark: #34d399;
+  --ks-purple-dark: #a78bfa;
+  --ks-shadow-dark: 0 28px 70px rgba(0, 0, 0, 0.55);
+
+  /* Raw Palette: Light "Editorial Keynote" */
+  --ks-bg-light: #fbf7f0;
+  --ks-bg-elev-light: #ffffff;
+  --ks-surface-light: rgba(255, 255, 255, 0.88);
+  --ks-surface-strong-light: #f3ece1;
+  --ks-border-light: rgba(180, 83, 58, 0.16);
+  --ks-border-strong-light: rgba(217, 78, 52, 0.42);
+  --ks-text-light: #1c1624;
+  --ks-text-muted-light: #5a4d66;
+  --ks-text-soft-light: #8a7b96;
+  --ks-coral-light: #d94832;
+  --ks-amber-light: #c27803;
+  --ks-teal-light: #0e7490;
+  --ks-emerald-light: #047857;
+  --ks-purple-light: #6d28d9;
+  --ks-shadow-light: 0 24px 60px rgba(45, 24, 16, 0.10);
+
+  /* Fallback defaults */
+  --ks-bg: var(--ks-bg-light);
+  --ks-bg-elev: var(--ks-bg-elev-light);
+  --ks-surface: var(--ks-surface-light);
+  --ks-surface-strong: var(--ks-surface-strong-light);
+  --ks-border: var(--ks-border-light);
+  --ks-border-strong: var(--ks-border-strong-light);
+  --ks-text: var(--ks-text-light);
+  --ks-text-muted: var(--ks-text-muted-light);
+  --ks-text-soft: var(--ks-text-soft-light);
+  --ks-coral: var(--ks-coral-light);
+  --ks-amber: var(--ks-amber-light);
+  --ks-teal: var(--ks-teal-light);
+  --ks-emerald: var(--ks-emerald-light);
+  --ks-purple: var(--ks-purple-light);
+  --ks-shadow: var(--ks-shadow-light);
+
+  @media (prefers-color-scheme: dark) {
+    --ks-bg: var(--ks-bg-dark);
+    --ks-bg-elev: var(--ks-bg-elev-dark);
+    --ks-surface: var(--ks-surface-dark);
+    --ks-surface-strong: var(--ks-surface-strong-dark);
+    --ks-border: var(--ks-border-dark);
+    --ks-border-strong: var(--ks-border-strong-dark);
+    --ks-text: var(--ks-text-dark);
+    --ks-text-muted: var(--ks-text-muted-dark);
+    --ks-text-soft: var(--ks-text-soft-dark);
+    --ks-coral: var(--ks-coral-dark);
+    --ks-amber: var(--ks-amber-dark);
+    --ks-teal: var(--ks-teal-dark);
+    --ks-emerald: var(--ks-emerald-dark);
+    --ks-purple: var(--ks-purple-dark);
+    --ks-shadow: var(--ks-shadow-dark);
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --ks-bg: var(--ks-bg-dark);
+    --ks-bg-elev: var(--ks-bg-elev-dark);
+    --ks-surface: var(--ks-surface-dark);
+    --ks-surface-strong: var(--ks-surface-strong-dark);
+    --ks-border: var(--ks-border-dark);
+    --ks-border-strong: var(--ks-border-strong-dark);
+    --ks-text: var(--ks-text-dark);
+    --ks-text-muted: var(--ks-text-muted-dark);
+    --ks-text-soft: var(--ks-text-soft-dark);
+    --ks-coral: var(--ks-coral-dark);
+    --ks-amber: var(--ks-amber-dark);
+    --ks-teal: var(--ks-teal-dark);
+    --ks-emerald: var(--ks-emerald-dark);
+    --ks-purple: var(--ks-purple-dark);
+    --ks-shadow: var(--ks-shadow-dark);
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+    --ks-bg: var(--ks-bg-light);
+    --ks-bg-elev: var(--ks-bg-elev-light);
+    --ks-surface: var(--ks-surface-light);
+    --ks-surface-strong: var(--ks-surface-strong-light);
+    --ks-border: var(--ks-border-light);
+    --ks-border-strong: var(--ks-border-strong-light);
+    --ks-text: var(--ks-text-light);
+    --ks-text-muted: var(--ks-text-muted-light);
+    --ks-text-soft: var(--ks-text-soft-light);
+    --ks-coral: var(--ks-coral-light);
+    --ks-amber: var(--ks-amber-light);
+    --ks-teal: var(--ks-teal-light);
+    --ks-emerald: var(--ks-emerald-light);
+    --ks-purple: var(--ks-purple-light);
+    --ks-shadow: var(--ks-shadow-light);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --ks-bg: light-dark(var(--ks-bg-light), var(--ks-bg-dark));
+    --ks-bg-elev: light-dark(var(--ks-bg-elev-light), var(--ks-bg-elev-dark));
+    --ks-surface: light-dark(var(--ks-surface-light), var(--ks-surface-dark));
+    --ks-surface-strong: light-dark(var(--ks-surface-strong-light), var(--ks-surface-strong-dark));
+    --ks-border: light-dark(var(--ks-border-light), var(--ks-border-dark));
+    --ks-border-strong: light-dark(var(--ks-border-strong-light), var(--ks-border-strong-dark));
+    --ks-text: light-dark(var(--ks-text-light), var(--ks-text-dark));
+    --ks-text-muted: light-dark(var(--ks-text-muted-light), var(--ks-text-muted-dark));
+    --ks-text-soft: light-dark(var(--ks-text-soft-light), var(--ks-text-soft-dark));
+    --ks-coral: light-dark(var(--ks-coral-light), var(--ks-coral-dark));
+    --ks-amber: light-dark(var(--ks-amber-light), var(--ks-amber-dark));
+    --ks-teal: light-dark(var(--ks-teal-light), var(--ks-teal-dark));
+    --ks-emerald: light-dark(var(--ks-emerald-light), var(--ks-emerald-dark));
+    --ks-purple: light-dark(var(--ks-purple-light), var(--ks-purple-dark));
+    --ks-scrollbar-thumb: light-dark(#b09c8d, #564c73);
+    --ks-scrollbar-track: light-dark(#efe7dc, #131122);
+    scrollbar-color: var(--ks-scrollbar-thumb) var(--ks-scrollbar-track);
+  }
+
+  accent-color: var(--ks-coral);
+}
+
+/* ── 2. DECK VIEWPORT & ATMOSPHERIC BACKGROUND ───────────── */
+body.kslides-body {
+  background: var(--ks-bg);
+  color: var(--ks-text);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  position: relative;
+  --bg: var(--ks-bg);
+  --bg-card: var(--ks-bg-elev);
+  --text-primary: var(--ks-text);
+  --text-secondary: var(--ks-text-muted);
+  --text-muted: var(--ks-text-soft);
+  --kk-primary: var(--ks-coral);
+}
+
+.kslides-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 14% 18%, color-mix(in oklab, var(--ks-coral) 16%, transparent), transparent 46%),
+    radial-gradient(circle at 86% 80%, color-mix(in oklab, var(--ks-amber) 14%, transparent), transparent 48%),
+    radial-gradient(circle at 75% 15%, color-mix(in oklab, var(--ks-teal) 10%, transparent), transparent 40%);
+}
+
+/* ── 3. TOP CHROME BAR & COMPOSITED PROGRESS ─────────────── */
+.kslides-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1.4rem;
+  background: color-mix(in oklab, var(--ks-bg) 82%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--ks-border);
+  view-transition-name: kslides-topbar;
+}
+
+.kslides-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ks-text-muted);
+  letter-spacing: 0.03em;
+}
+
+.kslides-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ks-coral) 15%, transparent);
+  color: var(--ks-coral);
+  border: 1px solid color-mix(in oklab, var(--ks-coral) 35%, transparent);
+  font-weight: 700;
+}
+
+.kslides-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Tactile button press (Emil Kowalski recipe: 160ms --ease-out + scale(0.97) on :active, gated :hover) */
+.ks-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--ks-border);
+  background: var(--ks-surface);
+  color: var(--ks-text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ks-icon-btn:hover:not(:disabled) {
+    border-color: var(--ks-border-strong);
+    background: var(--ks-surface-strong);
+  }
+}
+
+.ks-icon-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ks-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ks-icon-btn:focus-visible {
+  outline: 2px solid var(--ks-coral);
+  outline-offset: 2px;
+}
+
+/* GPU-composited progress bar using scaleX() instead of layout-triggering width */
+.kslides-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 40;
+  background: transparent;
+  view-transition-name: kslides-progress;
+}
+
+.kslides-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--ks-coral), var(--ks-amber), var(--ks-teal));
+  transition: transform 240ms var(--ease-out);
+}
+
+/* ── 4. SLIDE STAGE (16:9 ADAPTIVE KEYNOTE CANVAS) ───────── */
+.kslides-viewport {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 2vw, 1.6rem) clamp(0.75rem, 3vw, 2.5rem) 5.2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.kslides-stage {
+  width: min(1240px, 100%);
+  min-height: min(690px, calc(100dvh - 8.2rem));
+  background: var(--ks-surface);
+  backdrop-filter: blur(22px);
+  border: 1px solid var(--ks-border);
+  border-radius: 26px;
+  box-shadow: var(--ks-shadow);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.kslides-stage::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ks-coral), var(--ks-amber) 55%, var(--ks-teal));
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.kslide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  flex: 1;
+  padding: clamp(1.5rem, 3.5vw, 3.2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+
+.kslide.is-active {
+  position: relative;
+  inset: auto;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.kslide h1:focus,
+.kslide h2:focus {
+  outline: none;
+}
+
+/* ── 4B. FIRST-RUN HERO CHOREOGRAPHY (choreograph skill) ─── */
+/* Cast:
+   - Decoration (.ks-hero-deco): fade only, 0ms, 360ms, NO movement
+   - Lead (.ks-hero-lead): 12px rise + fade, 0ms, 520ms --ease-out
+   - Support 1 (.ks-hero-sup-1): 8px rise + fade, 90ms delay, 460ms --ease-out
+   - Support 2 (.ks-hero-sup-2): 6px rise + fade, 150ms delay (non-uniform shrinking gap: 90ms -> 60ms), 440ms --ease-out
+*/
+@keyframes ks-enter-lead {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes ks-enter-sup-1 {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes ks-enter-sup-2 {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes ks-enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ks-enter-visual {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.ks-hero-deco {
+  animation: ks-enter-fade 360ms var(--ease-out) both;
+}
+
+.ks-hero-lead {
+  animation: ks-enter-lead 520ms var(--ease-out) both;
+}
+
+.ks-hero-sup-1 {
+  animation: ks-enter-sup-1 460ms var(--ease-out) 90ms both;
+}
+
+.ks-hero-sup-2 {
+  animation: ks-enter-sup-2 440ms var(--ease-out) 150ms both;
+}
+
+.ks-hero-visual {
+  animation: ks-enter-visual 520ms var(--ease-out) 90ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-hero-deco,
+  .ks-hero-lead,
+  .ks-hero-sup-1,
+  .ks-hero-sup-2,
+  .ks-hero-visual {
+    animation-name: ks-enter-fade;
+    animation-duration: 200ms;
+    animation-delay: 0ms;
+  }
+}
+
+/* Slide Header Meta Row */
+.kslide-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--ks-text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.kslide-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  background: color-mix(in oklab, var(--ks-coral) 13%, transparent);
+  color: var(--ks-coral);
+  border: 1px solid color-mix(in oklab, var(--ks-coral) 30%, transparent);
+}
+
+.kslide-pill.teal {
+  background: color-mix(in oklab, var(--ks-teal) 13%, transparent);
+  color: var(--ks-teal);
+  border-color: color-mix(in oklab, var(--ks-teal) 30%, transparent);
+}
+
+.kslide-pill.amber {
+  background: color-mix(in oklab, var(--ks-amber) 15%, transparent);
+  color: var(--ks-amber);
+  border-color: color-mix(in oklab, var(--ks-amber) 32%, transparent);
+}
+
+.kslide-pill.emerald {
+  background: color-mix(in oklab, var(--ks-emerald) 15%, transparent);
+  color: var(--ks-emerald);
+  border-color: color-mix(in oklab, var(--ks-emerald) 32%, transparent);
+}
+
+.kslide-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ks-text);
+  width: fit-content;
+}
+
+.kslide-lead {
+  font-size: clamp(0.98rem, 1.35vw, 1.15rem);
+  color: var(--ks-text-muted);
+  max-width: 65ch;
+  line-height: 1.6;
+}
+
+.ks-grad-text {
+  background: linear-gradient(120deg, var(--ks-coral), var(--ks-amber));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── 5. THE 7 REUSABLE SLIDE TEMPLATES ───────────────────── */
+
+/* [T1] tpl-cover: Cinematic Hero Cover */
+.kslide[data-template="tpl-cover"] {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 2.2rem;
+}
+
+.ks-cover-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ks-cover-h1 {
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.ks-cover-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.ks-meta-card {
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: var(--ks-surface-strong);
+  border: 1px solid var(--ks-border);
+}
+
+.ks-meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--ks-text-soft);
+  display: block;
+}
+
+.ks-meta-val {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ks-text);
+  margin-top: 0.15rem;
+  display: block;
+}
+
+.ks-visual-frame {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--ks-border-strong);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+  aspect-ratio: 16 / 10;
+  background: var(--ks-surface-strong);
+}
+
+.ks-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 280ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ks-visual-frame:hover img {
+    transform: scale(1.025);
+  }
+}
+
+.ks-visual-caption {
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(10, 9, 18, 0.76);
+  backdrop-filter: blur(10px);
+  color: #f8f5ff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  z-index: 4;
+}
+
+/* Interactive Photo Comparison Slider (Emil Kowalski clip-path: inset recipe) */
+.ks-compare-photo {
+  user-select: none;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+
+.ks-compare-photo img {
+  pointer-events: none;
+}
+
+.ks-photo-raw {
+  filter: saturate(0.52) contrast(0.88) brightness(0.93);
+}
+
+.ks-photo-graded-wrap {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 45% 0 0);
+}
+
+.ks-photo-graded-wrap img {
+  filter: saturate(1.18) contrast(1.06) brightness(1.03);
+}
+
+.ks-photo-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 55%;
+  width: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ks-photo-knob {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #151221;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  font-size: 0.9rem;
+}
+
+.ks-photo-badge-raw,
+.ks-photo-badge-edit {
+  position: absolute;
+  top: 0.8rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(10, 9, 18, 0.72);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ks-photo-badge-raw { right: 0.8rem; }
+.ks-photo-badge-edit { left: 0.8rem; background: color-mix(in oklab, var(--ks-coral) 82%, #000); }
+
+/* [T2] tpl-agenda: Interactive 2x5 Pitch Map */
+.ks-agenda-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: auto 0;
+}
+
+.ks-agenda-item {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: 16px;
+  background: var(--ks-surface-strong);
+  border: 1px solid var(--ks-border);
+  color: var(--ks-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ks-agenda-item:hover {
+    transform: translateX(4px);
+    border-color: var(--ks-coral);
+  }
+}
+
+.ks-agenda-item:active {
+  transform: scale(0.98);
+}
+
+.ks-agenda-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklab, var(--ks-coral) 16%, transparent);
+  color: var(--ks-coral);
+  flex-shrink: 0;
+}
+
+.ks-agenda-text strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.ks-agenda-text span {
+  font-size: 0.8rem;
+  color: var(--ks-text-muted);
+}
+
+/* [T3] tpl-split-visual: 50/50 Editorial Argument + Visual */
+.ks-split-body {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 2rem;
+  align-items: center;
+  margin: auto 0;
+}
+
+.ks-big-reason-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(3rem, 6vw, 4.8rem);
+  font-weight: 900;
+  line-height: 0.9;
+  color: color-mix(in oklab, var(--ks-coral) 26%, transparent);
+  user-select: none;
+}
+
+.ks-feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.ks-feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.96rem;
+  color: var(--ks-text);
+}
+
+.ks-feature-list li i {
+  color: var(--ks-coral);
+  font-size: 1.05rem;
+  margin-top: 0.12rem;
+}
+
+/* [T4] tpl-bento-kpi: Startup Pitch Big Numbers & Bento Cards */
+.ks-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: auto 0;
+}
+
+.ks-bento-card {
+  padding: 1.25rem 1.35rem;
+  border-radius: 18px;
+  background: var(--ks-surface-strong);
+  border: 1px solid var(--ks-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  transition: border-color 180ms ease, transform 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ks-bento-card:hover {
+    border-color: var(--ks-border-strong);
+    transform: translateY(-2px);
+  }
+}
+
+.ks-bento-card.span-2 {
+  grid-column: span 2;
+}
+
+.ks-kpi-value {
+  font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ks-coral);
+  font-variant-numeric: tabular-nums;
+}
+
+.ks-kpi-value.amber { color: var(--ks-amber); }
+.ks-kpi-value.teal { color: var(--ks-teal); }
+.ks-kpi-value.emerald { color: var(--ks-emerald); }
+
+.ks-kpi-label {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--ks-text);
+}
+
+.ks-kpi-desc {
+  font-size: 0.86rem;
+  color: var(--ks-text-muted);
+  line-height: 1.5;
+}
+
+/* [T5] tpl-comparison: Side-by-Side Contrast */
+.ks-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin: auto 0;
+}
+
+.ks-compare-col {
+  padding: 1.4rem 1.5rem;
+  border-radius: 20px;
+  border: 1px solid var(--ks-border);
+  background: var(--ks-surface-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ks-compare-col.is-positive {
+  border-color: color-mix(in oklab, var(--ks-emerald) 48%, transparent);
+  background: linear-gradient(160deg, color-mix(in oklab, var(--ks-emerald) 10%, var(--ks-surface-strong)), var(--ks-surface-strong));
+}
+
+.ks-compare-col.is-negative {
+  border-color: color-mix(in oklab, var(--ks-coral) 35%, transparent);
+}
+
+.ks-compare-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.ks-compare-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ks-compare-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.93rem;
+  color: var(--ks-text-muted);
+}
+
+.ks-compare-col.is-positive .ks-compare-list li {
+  color: var(--ks-text);
+}
+
+/* [T6] tpl-science-data: Data Chart / Mermaid + KatchKit Formula */
+.ks-science-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin: auto 0;
+}
+
+.ks-chart-box {
+  padding: 1rem;
+  border-radius: 18px;
+  background: #0a0a14;
+  color-scheme: dark;
+  border: 1px solid var(--ks-border-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  overflow: hidden;
+}
+
+.ks-chart-box canvas {
+  max-width: 100%;
+  height: auto !important;
+  border-radius: 12px;
+}
+
+.ks-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+
+.ks-legend-dot {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  margin-right: 0.35rem;
+}
+
+.ks-legend-dot.coral { background: #f87171; }
+.ks-legend-dot.teal { background: #22d3ee; }
+
+/* [T7] tpl-cta-decision: Final Hospitality Visa Approval */
+.ks-decision-wrap {
+  max-width: 780px;
+  margin: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  position: relative;
+}
+
+.ks-contract-card {
+  width: 100%;
+  padding: 1.5rem 1.8rem;
+  border-radius: 22px;
+  background: var(--ks-surface-strong);
+  border: 1px dashed var(--ks-border-strong);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: left;
+}
+
+.ks-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  min-height: 64px;
+  position: relative;
+}
+
+.ks-btn-approve {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--ks-coral), var(--ks-amber));
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 22px color-mix(in oklab, var(--ks-coral) 38%, transparent));
+  transition: transform 160ms var(--ease-out), opacity 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ks-btn-approve:hover {
+    transform: translateY(-2px) scale(1.02);
+  }
+}
+
+.ks-btn-approve:active {
+  transform: scale(0.97);
+}
+
+.ks-btn-runaway {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.82rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--ks-border);
+  background: var(--ks-bg-elev);
+  color: var(--ks-text-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 220ms var(--ease-out), opacity 180ms ease;
+}
+
+/* Smooth banner entrance using @starting-style and scale(0.96) (never scale(0)) */
+.ks-approval-banner {
+  display: none;
+  padding: 1rem 1.4rem;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--ks-emerald) 16%, var(--ks-surface-strong));
+  border: 1px solid var(--ks-emerald);
+  color: var(--ks-text);
+  font-weight: 600;
+  align-items: center;
+  gap: 0.7rem;
+  opacity: 0;
+  transform: scale(0.96) translateY(6px);
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out),
+    display 240ms var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+.ks-approval-banner.is-visible {
+  display: inline-flex;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+}
+
+/* Celebration particle (composited transform + opacity only) */
+.ks-confetti-dot {
+  position: fixed;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 60;
+}
+
+body.kslides-body .card-def,
+body.kslides-body .card-tip,
+body.kslides-body .card-formula,
+body.kslides-body .card-warning {
+  margin: 0;
+  background: var(--ks-surface-strong);
+}
+
+/* ── 6. FLOATING HUD CONTROL BAR ─────────────────────────── */
+.kslides-hud {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ks-bg-elev) 88%, transparent);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--ks-border-strong);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+  view-transition-name: kslides-hud;
+}
+
+.kslides-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0 0.65rem;
+  color: var(--ks-text);
+  min-width: 4.8rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ks-theme-label-dark,
+.ks-theme-label-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .ks-theme-label-dark {
+    display: none;
+  }
+}
+@media (prefers-color-scheme: light) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) .ks-theme-label-light {
+    display: none;
+  }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ks-theme-label-dark {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .ks-theme-label-light {
+  display: none;
+}
+
+/* ── 7. TOP-LAYER ANIMATIONS: MODAL (<dialog>) & ORIGIN-AWARE POPOVER ── */
+/* Modal stays centered (exempt from trigger origin), enters 240ms --ease-out from scale(0.96), exits faster 180ms */
+dialog.kslides-sorter {
+  margin: auto;
+  width: min(1060px, 92vw);
+  max-height: 84dvh;
+  border-radius: 24px;
+  border: 1px solid var(--ks-border-strong);
+  background: var(--ks-bg-elev);
+  color: var(--ks-text);
+  padding: 1.5rem;
+  box-shadow: var(--ks-shadow);
+  transform-origin: center;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(0.96);
+  }
+}
+
+dialog.kslides-sorter[open]:where(:not([data-closing])) {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  opacity: 1;
+  transition-duration: 240ms;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1);
+
+    @starting-style {
+      transform: scale(0.96);
+    }
+  }
+}
+
+dialog.kslides-sorter[open][data-closing] {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.kslides-sorter::backdrop {
+  background-color: rgba(6, 5, 14, 0);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, display, overlay;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+dialog.kslides-sorter[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(6, 5, 14, 0.68);
+  transition-duration: 240ms;
+
+  @starting-style {
+    background-color: rgba(6, 5, 14, 0);
+  }
+}
+
+.ks-sorter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ks-sorter-head h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.ks-sorter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 0.85rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.ks-thumb-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--ks-border);
+  background: var(--ks-surface-strong);
+  color: var(--ks-text);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ks-thumb-btn:hover {
+    border-color: var(--ks-coral);
+    transform: translateY(-2px);
+  }
+}
+
+.ks-thumb-btn[aria-current="step"] {
+  border-color: var(--ks-coral);
+}
+
+.ks-thumb-btn:active {
+  transform: scale(0.97);
+}
+
+.ks-thumb-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--ks-coral);
+  font-weight: 700;
+}
+
+.ks-thumb-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Origin-aware Speaker Notes Popover (anchored to top-right trigger -> transform-origin: top right) */
+dialog.kslides-notes[popover] {
+  position: fixed;
+  inset: 4.1rem 1.4rem auto auto;
+  width: min(380px, calc(100vw - 2.5rem));
+  border-radius: 18px;
+  border: 1px solid var(--ks-border-strong);
+  background: var(--ks-bg-elev);
+  color: var(--ks-text);
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--ks-shadow);
+  transform-origin: top right;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(0.95) translateY(-4px);
+  }
+}
+
+[popover]:is(:popover-open, .\:popover-open):where(:not([data-closing])) {
+  display: block;
+  opacity: 1;
+  transition-duration: 185ms;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1) translateY(0);
+
+    @starting-style {
+      transform: scale(0.95) translateY(-4px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.kslides-sorter,
+  dialog.kslides-notes[popover] {
+    transition-duration: 100ms;
+  }
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  .ks-sorter-grid::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .ks-sorter-grid::-webkit-scrollbar-thumb {
+    background: #6c5f87;
+  }
+  .ks-sorter-grid::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ── 8. DIRECTIONAL VIEW TRANSITIONS (Emil 240ms --ease-out + 2px blur seam) ── */
+@keyframes ks-slide-to-left {
+  to {
+    transform: translateX(-2.5%);
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+@keyframes ks-slide-from-right {
+  from {
+    transform: translateX(2.5%);
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+@keyframes ks-slide-to-right {
+  to {
+    transform: translateX(2.5%);
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+@keyframes ks-slide-from-left {
+  from {
+    transform: translateX(-2.5%);
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+::view-transition-group(root) {
+  animation: 240ms var(--ease-out) both;
+}
+
+::view-transition-group(kslides-topbar),
+::view-transition-group(kslides-hud),
+::view-transition-group(kslides-progress) {
+  animation: none;
+}
+
+html:active-view-transition-type(forward)::view-transition-old(root) {
+  animation-name: ks-slide-to-left;
+}
+html:active-view-transition-type(forward)::view-transition-new(root) {
+  animation-name: ks-slide-from-right;
+}
+html:active-view-transition-type(backward)::view-transition-old(root) {
+  animation-name: ks-slide-to-right;
+}
+html:active-view-transition-type(backward)::view-transition-new(root) {
+  animation-name: ks-slide-from-left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 120ms !important;
+  }
+  html:active-view-transition-type(forward)::view-transition-old(root),
+  html:active-view-transition-type(backward)::view-transition-old(root) {
+    animation-name: none;
+  }
+  html:active-view-transition-type(forward)::view-transition-new(root),
+  html:active-view-transition-type(backward)::view-transition-new(root) {
+    animation-name: ks-enter-fade;
+  }
+}
+
+/* ── 9. RESPONSIVE BREAKPOINTS ───────────────────────────── */
+@media (max-width: 920px) {
+  .kslide[data-template="tpl-cover"],
+  .ks-split-body,
+  .ks-science-layout,
+  .ks-compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ks-bento-grid,
+  .ks-contract-card,
+  .ks-cover-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ks-bento-card.span-2 {
+    grid-column: span 1;
+  }
+
+  .ks-agenda-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kslides-brand span.ks-hide-sm {
+    display: none;
+  }
+}

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "dark";
+    } catch (_) {}
+  </script>
+  <title>Operazione Barcellona — 10 Motivi per Ospitarmi da Te</title>
+  <link rel="stylesheet" href="../shared/katchkit.css">
+  <link rel="stylesheet" href="../shared/kslides.css">
+</head>
+
+<body class="kslides-body dot-grid theme-coral">
+  <div class="kslides-ambient" aria-hidden="true"></div>
+
+  <!-- Barra di avanzamento superiore (composited scaleX) -->
+  <div class="kslides-progress-track" aria-hidden="true">
+    <div class="kslides-progress-bar" id="kslides-progress-bar"></div>
+  </div>
+
+  <!-- Topbar Pitch Deck -->
+  <header class="kslides-topbar">
+    <div class="kslides-brand">
+      <span class="kslides-brand-badge"><i class="bi bi-airplane-fill"></i> BCN PITCH DECK</span>
+      <span class="ks-hide-sm">41.3874 N, 2.1686 E · Dossier Ufficiale di Ospitalità</span>
+    </div>
+
+    <div class="kslides-top-actions">
+      <button type="button" class="ks-icon-btn" id="ks-grid-btn" title="Panoramica Diapositive (Tasto G)">
+        <i class="bi bi-grid-3x3-gap-fill"></i>
+        <span class="ks-hide-sm">Slide</span>
+      </button>
+
+      <button type="button" class="ks-icon-btn" id="ks-notes-btn" popovertarget="kslides-notes" title="Note del Relatore (Tasto N)">
+        <i class="bi bi-chat-quote-fill"></i>
+        <span class="ks-hide-sm">Note</span>
+      </button>
+
+      <button type="button" class="ks-icon-btn" id="ks-theme-toggle" aria-label="Cambia tema colore">
+        <span class="ks-theme-label-light"><i class="bi bi-sun-fill"></i> <span class="ks-hide-sm">Light</span></span>
+        <span class="ks-theme-label-dark"><i class="bi bi-moon-stars-fill"></i> <span class="ks-hide-sm">Dark</span></span>
+      </button>
+
+      <button type="button" class="ks-icon-btn" id="ks-fs-btn" aria-label="Schermo intero (Tasto F)" title="Schermo intero (Tasto F)">
+        <i class="bi bi-arrows-fullscreen"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Stage Principale 16:9 -->
+  <main class="kslides-viewport">
+    <div class="kslides-stage">
+
+      <!-- =====================================================
+           SLIDE 01 — COPERTINA (Template: tpl-cover)
+           ===================================================== -->
+      <section class="kslide is-active" data-template="tpl-cover" data-slide-title="Copertina: Operazione Barcellona" data-note="Esordisci con tono serissimo da conferenza: 'Ecco la mia proposta ufficiale in 10 punti sul perché ospitarmi da te a Barcellona conviene sotto ogni aspetto.'">
+        <div class="ks-cover-left">
+          <div class="kslide-meta ks-hero-deco">
+            <span class="kslide-pill"><i class="bi bi-geo-alt-fill"></i> Destinazione: Barcelona</span>
+            <span>Top 10 Ufficiale</span>
+          </div>
+
+          <h1 class="ks-cover-h1 ks-hero-lead">
+            10 Motivi Inconfutabili per <span class="ks-grad-text">Ospitarmi da Te</span> a Barcellona
+          </h1>
+
+          <p class="kslide-lead ks-hero-sup-1">
+            Dalla cucina cinese espressa al crollo esponenziale dello stress post-lavoro: un dossier progettato per convincerti già alla terza diapositiva.
+          </p>  
+
+          <div class="ks-cover-meta-grid ks-hero-sup-2">
+            <div class="ks-meta-card">
+              <span class="ks-meta-label">Specialità Inclusa</span>
+              <span class="ks-meta-val"><i class="bi bi-fire"></i> Chef Cinese Privato</span>
+            </div>
+            <div class="ks-meta-card">
+              <span class="ks-meta-label">Mantenimento</span>
+              <span class="ks-meta-val"><i class="bi bi-piggy-bank-fill"></i> Costo Quasi Zero</span>
+            </div>
+            <div class="ks-meta-card">
+              <span class="ks-meta-label">Stress Post-Lavoro</span>
+              <span class="ks-meta-val"><i class="bi bi-graph-down-arrow"></i> Tende a 0%</span>
+            </div>
+          </div>
+
+          <div class="ks-hero-sup-2">
+            <button type="button" class="ks-btn-approve" data-goto-slide="1">
+              <span>Scopri la Top 10</span>
+              <i class="bi bi-arrow-right-circle-fill"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="ks-visual-frame ks-hero-visual">
+          <img src="assets/bcn-bunkers-sunset.jpg" alt="Vista panoramica al tramonto su Barcellona dai Bunkers del Carmel">
+          <div class="ks-visual-caption">
+            <span><i class="bi bi-sunrise-fill"></i> Barcelona · Meglio viverla insieme</span>
+            <span>SLIDE 01 / 13</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SLIDE 02 — INDICE TOP 10 (Template: tpl-agenda)
+           ===================================================== -->
+      <section class="kslide" data-template="tpl-agenda" data-slide-title="Indice Top 10 Motivi" data-note="Falle vedere la panoramica completa: può cliccare su qualsiasi motivo o scorrere in ordine dal Top 1 al Top 10.">
+        <div>
+          <div class="kslide-meta">
+            <span class="kslide-pill amber"><i class="bi bi-list-columns-reverse"></i> Executive Summary</span>
+            <span>Mappa Interattiva</span>
+          </div>
+          <h2 class="kslide-title">La Top 10 Ufficiale</h2>
+        </div>
+
+        <div class="ks-agenda-grid">
+          <button type="button" class="ks-agenda-item" data-goto-slide="2">
+            <span class="ks-agenda-num">01</span>
+            <span class="ks-agenda-text">
+              <strong>Ti cucino cinese</strong>
+              <span>Piatti autentici fatti in casa pronti quando torni</span>
+            </span>
+          </button>
+
+          <button type="button" class="ks-agenda-item" data-goto-slide="3">
+            <span class="ks-agenda-num">02</span>
+            <span class="ks-agenda-text">
+              <strong>Non costo tanto per essere mantenuto</strong>
+              <span>Consumi bassissimi e massima resa affettiva</span>
+            </span>
+          </button>
+
+          <button type="button" class="ks-agenda-item" data-goto-slide="4">
+            <span class="ks-agenda-num">03</span>
+            <span class="ks-agenda-text">
+              <strong>La mia presenza non ti farà sentire sola</strong>
+              <span>Casa viva, ascolto vero e compagnia costante</span>
+            </span>
+          </button>
+
+          <button type="button" class="ks-agenda-item" data-goto-slide="5">
+            <span class="ks-agenda-num">04</span>
+            <span class="ks-agenda-text">
+              <strong>Ti pulisco casa</strong>
+              <span>Cucina, pavimenti e ordine impeccabile inclusi</span>
+            </span>
+          </button>
+
+          <button type="button" class="ks-agenda-item" data-goto-slide="6">
+            <span class="ks-agenda-num">05</span>
+            <span class="ks-agenda-text">
+              <strong>Ti porto il caffè dall'Italia</strong>
+              <span>Scorta espressa direttamente nella mia valigia</span>
+            </span>
+          </button>
+
+          <button type="button" class="ks-agenda-item" data-goto-slide="7">
+            <span class="ks-agenda-num">06</span>
+            <span class="ks-agenda-text">
+              <strong>Grafico del tuo stress dopo lavoro</strong>
+              <span>Esponenziale senza di me vs tendente a 0 con me</span>
+            </span>
+          </button>
+
+          <button type="button" class="ks-agenda-item" data-goto-slide="8">
+            <span class="ks-agenda-num">07</span>
+            <span class="ks-agenda-text">
+              <strong>Foto ed edits da professionista</strong>
+              <span>Shooting dedicati e color grading di livello pro</span>
+            </span>
+          </button>
+
+          <button type="button" class="ks-agenda-item" data-goto-slide="9">
+            <span class="ks-agenda-num">08</span>
+            <span class="ks-agenda-text">
+              <strong>Puoi vedermi più spesso</strong>
+              <span>Meno distanza, più momenti veri a Barcellona</span>
+            </span>
+          </button>
+
+          <button type="button" class="ks-agenda-item" data-goto-slide="10">
+            <span class="ks-agenda-num">09</span>
+            <span class="ks-agenda-text">
+              <strong>Sono fedele e non mordo</strong>
+              <span>Affidabilità 100%, docile e zero drammi</span>
+            </span>
+          </button>
+
+          <button type="button" class="ks-agenda-item" data-goto-slide="11">
+            <span class="ks-agenda-num">10</span>
+            <span class="ks-agenda-text">
+              <strong>Possiamo guardare film insieme</strong>
+              <span>Serate cinema sul divano abbracciati dal vivo</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="kslide-meta">
+          <span><i class="bi bi-hand-index-thumb"></i> Clicca su un punto o naviga con frecce / swipe</span>
+          <span>10 / 10 Argomenti Certificati</span>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SLIDE 03 — TOP 1: TI CUCINO CINESE (Template: tpl-split-visual)
+           ===================================================== -->
+      <section class="kslide" data-template="tpl-split-visual" data-slide-title="Top 1 · Ti cucino cinese" data-note="Il motivo numero 1 assoluto: torni a casa stanca e trovi ravioli, noodles o i tuoi piatti cinesi preferiti appena saltati nel wok.">
+        <div class="kslide-meta">
+          <span class="kslide-pill"><i class="bi bi-fire"></i> Top 01 / 10</span>
+          <span>Alta Gastronomia Casalinga</span>
+        </div>
+
+        <div class="ks-split-body">
+          <div>
+            <div class="ks-big-reason-num">#01</div>
+            <h2 class="kslide-title">Ti Cucino Cinese Direttamente a Casa Tua</h2>
+            <p class="kslide-lead">
+              Puoi mangiare i ravioli homemade :)
+            </p>
+
+            <ul class="ks-feature-list">
+              <li>
+                <i class="bi bi-fire"></i>
+                <span><strong>Cena Pronta al Rientro:</strong> torni dal lavoro, posi la borsa e in tavola ci sono già piatti fumanti cucinati al momento.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ks-visual-frame">
+            <img src="assets/bcn-chinese-dinner.jpg" alt="Cena cinese fatta in casa con ravioli al vapore e noodles fumanti in un appartamento accogliente a Barcellona">
+            <div class="ks-visual-caption">
+              <span><i class="bi bi-stars"></i> Ristorante Privato · 0 Metri dal Divano</span>
+              <span>TOP 1 ASSOLUTO</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SLIDE 04 — TOP 2: NON COSTO TANTO (Template: tpl-bento-kpi)
+           ===================================================== -->
+      <section class="kslide" data-template="tpl-bento-kpi" data-slide-title="Top 2 · Non costo tanto per essere mantenuto" data-note="Sottolinea che sei l'ospite più economico della storia: zero pretese di lusso e altissima efficienza energetica.">
+        <div>
+          <div class="kslide-meta">
+            <span class="kslide-pill emerald"><i class="bi bi-piggy-bank-fill"></i> Top 02 / 10</span>
+            <span>Sostenibilità Economica</span>
+          </div>
+          <h2 class="kslide-title">Non Costo Tanto per Essere Mantenuto</h2>
+          <p class="kslide-lead">Sono progettato a bassissimo consumo: zero vizi costosi, manutenzione minima e bilancio domestico in attivo.</p>
+        </div>
+
+        <div class="ks-bento-grid">
+          <div class="ks-bento-card">
+            <span class="ks-kpi-value emerald">~ 0 EUR</span>
+            <span class="ks-kpi-label">Costo di Mantenimento</span>
+            <p class="ks-kpi-desc">Una ciotola di riso, un angolo di divano e la tua compagnia bastano a rendermi felicissimo.</p>
+          </div>
+
+          <div class="ks-bento-card">
+            <span class="ks-kpi-value amber">A+++</span>
+            <span class="ks-kpi-label">Classe Energetica Ospite</span>
+            <p class="ks-kpi-desc">Docce rapide, luci spente quando esco dalla stanza e zero sprechi in bolletta.</p>
+          </div>
+
+          <div class="ks-bento-card">
+            <span class="ks-kpi-value teal">100%</span>
+            <span class="ks-kpi-label">Contributo Spesa</span>
+            <p class="ks-kpi-desc">Risparmiando l'hotel, posso usare i soldi per il casinò e vincere più soldi per entrambi</p>
+          </div>
+
+          <div class="ks-bento-card span-2">
+            <div class="card-formula">
+              <div class="header">
+                <i class="bi bi-calculator-fill"></i> Bilancio Netto dell'Ospitalità
+              </div>
+              <div class="content">
+                <p>Spesa extra per ospitarmi: <strong>trascurabile</strong>. Valore generato in cene pronte, pulizie e buonumore: <strong>inestimabile</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ks-bento-card">
+            <span class="ks-kpi-value">No Drama Queen</span>
+            <span class="ks-kpi-label">Non mi lamento</span>
+            <p class="ks-kpi-desc">Non ho nessun motivo per lamentarmi dopo il tuo lavoro e il tuo ritorno a casa, quindi puoi rilassarti</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SLIDE 05 — TOP 3: NON TI SENTIRAI SOLA (Template: tpl-science-data + Mermaid)
+           ===================================================== -->
+      <section class="kslide" data-template="tpl-science-data" data-slide-title="Top 3 · La mia presenza non ti farà sentire sola" data-note="Vivere all'estero è bellissimo ma a volte la sera pesa: con me casa diventa subito calda e piena di vita.">
+        <div>
+          <div class="kslide-meta">
+            <span class="kslide-pill"><i class="bi bi-house-heart-fill"></i> Top 03 / 10</span>
+            <span>Benessere Emotivo Quotidiano</span>
+          </div>
+          <h2 class="kslide-title">La Mia Presenza Non Ti Farà Sentire Sola</h2>
+        </div>
+
+        <div class="ks-science-layout">
+          <div class="ks-chart-box">
+            <div class="mermaid">
+flowchart TD
+  A["Rientro a Casa a Barcellona"] --> B["Appartamento Vuoto"]
+  A --> C["Con Me"]
+  B --> D["Silenzio"]
+  D --> G["Tanta noia"]
+  C --> E["Niente noia"]
+  E --> F["Occasione perfetta"]
+  style A :::purple
+  style B :::bad
+  style D :::bad
+  style G :::bad
+  style C :::good
+  style E :::good
+  style F :::yellow
+            </div>
+          </div>
+
+          <div class="ks-cover-left">
+            <p class="kslide-lead">
+              Diagramma di flusso che presenta due possibili scenari
+            </p>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SLIDE 06 — TOP 4: TI PULISCO CASA (Template: tpl-bento-kpi)
+           ===================================================== -->
+      <section class="kslide" data-template="tpl-bento-kpi" data-slide-title="Top 4 · Ti pulisco casa" data-note="Questo vale oro: mentre lei lavora o si riposa, tu fai brillare cucina, bagno e soggiorno.">
+        <div>
+          <div class="kslide-meta">
+            <span class="kslide-pill teal"><i class="bi bi-stars"></i> Top 04 / 10</span>
+            <span>Servizio Cura Domestica Premium</span>
+          </div>
+          <h2 class="kslide-title">Ti Pulisco Casa da Cima a Fondo</h2>
+          <p class="kslide-lead">Ospitarmi non aggiunge disordine: al contrario, avrai una badante gratis</p>
+        </div>
+
+        <div class="ks-bento-grid">
+          <div class="ks-bento-card">
+            <span class="ks-kpi-value teal">0 Piatti</span>
+            <span class="ks-kpi-label">Nel Lavandino a Fine Sera</span>
+            <p class="ks-kpi-desc">Cucino cinese e subito dopo sgrasso fornelli, wok e stoviglie fino a farli brillare.</p>
+          </div>
+
+          <div class="ks-bento-card">
+            <span class="ks-kpi-value emerald">100%</span>
+            <span class="ks-kpi-label">Pavimenti &amp; Superfici</span>
+            <p class="ks-kpi-desc">Aspirapolvere, lavaggio pavimenti, spazzatura portata giù e letto rifatto ogni mattina.</p>
+          </div>
+
+          <div class="ks-bento-card">
+            <span class="ks-kpi-value amber">+4 Ore</span>
+            <span class="ks-kpi-label">Tempo Libero Regalatoti</span>
+            <p class="ks-kpi-desc">Il tuo weekend resta libero per riposarti e uscire, invece di passarlo a fare le pulizie.</p>
+          </div>
+
+          <div class="ks-bento-card span-2">
+            <div class="card-tip">
+              <div class="header">
+                <i class="bi bi-check2-circle"></i> Protocollo "Zero Richieste Necessarie"
+              </div>
+              <div class="content">
+                <p>Non devi nemmeno chiedermelo o ricordarmelo: vedo una cosa da sistemare e la sistemo di mia iniziativa rispettando l'ordine preciso delle tue cose.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ks-bento-card">
+            <span class="ks-kpi-value">Specchio</span>
+            <span class="ks-kpi-label">Stato Finale Casa</span>
+            <p class="ks-kpi-desc">Lascio l'appartamento più pulito di come l'ho trovato all'arrivo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SLIDE 07 — TOP 5: CAFFÈ DALL'ITALIA (Template: tpl-split-visual)
+           ===================================================== -->
+      <section class="kslide" data-template="tpl-split-visual" data-slide-title="Top 5 · Ti porto il caffè dall'Italia" data-note="In Spagna il caffè non è mai come quello italiano: tu arrivi direttamente con la scorta ufficiale in valigia.">
+        <div class="kslide-meta">
+          <span class="kslide-pill amber"><i class="bi bi-cup-hot-fill"></i> Top 05 / 10</span>
+          <span>Importazione Ufficiale Espresso</span>
+        </div>
+
+        <div class="ks-split-body">
+          <div>
+            <div class="ks-big-reason-num">#05</div>
+            <h2 class="kslide-title">Ti Porto il Vero Caffè dall'Italia</h2>
+            <p class="kslide-lead">
+              Basta compromessi mattutini con il caffè tostato male: ogni mia visita rifornisce ufficialmente la tua dispensa di Barcellona con l'aroma autentico italiano.
+            </p>
+
+            <ul class="ks-feature-list">
+              <li>
+                <i class="bi bi-cup-hot-fill"></i>
+                <span><strong>Scorta Dedicata in Valigia:</strong> pacchi di macinato per moka o capsule della tua marca italiana preferita consegnati a mano.</span>
+              </li>
+              <li>
+                <i class="bi bi-alarm-fill"></i>
+                <span><strong>Servizio Barista al Risveglio:</strong> te lo preparo io appena svegli così inizi la giornata col profumo giusto.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ks-cover-left">
+            <div class="card-warning">
+              <div class="header">
+                <i class="bi bi-exclamation-triangle-fill"></i> Scorte Esauribili: Prenota Ora
+              </div>
+              <div class="content">
+                <p>L'invio del corriere personale con carico di <strong>caffè italiano selezionato</strong> parte non appena confermi le date del soggiorno!</p>
+              </div>
+            </div>
+
+            <div class="card-def">
+              <div class="header">
+                <i class="bi bi-box2-heart-fill"></i> Spazio Extra Incluso
+              </div>
+              <div class="content">
+                <p>Oltre al caffè, resta spazio in valigia per qualsiasi altro snack o prodotto italiano ti manchi in questo momento.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SLIDE 08 — TOP 6: GRAFICO ESPONENZIALE STRESS (P5 + GSAP)
+           ===================================================== -->
+      <section class="kslide" data-template="tpl-science-data" data-slide-title="Top 6 · Grafico dello stress post-lavoro" data-note="Fai notare le due curve: senza di te lo stress post-lavoro esplode esponenzialmente, mentre con te tende matematicamente a zero all'infinito!">
+        <div>
+          <div class="kslide-meta">
+            <span class="kslide-pill teal"><i class="bi bi-graph-down-arrow"></i> Top 06 / 10</span>
+            <span>Modello Matematico Post-Lavoro</span>
+          </div>
+          <h2 class="kslide-title">Il Tuo Stress Dopo Lavoro: Con Me vs Senza di Me</h2>
+        </div>
+
+        <div class="ks-science-layout">
+          <div class="ks-chart-box">
+            <div class="ks-chart-legend">
+              <span><span class="ks-legend-dot coral"></span>Senza di me (Esponenziale crescente)</span>
+              <span><span class="ks-legend-dot teal"></span>Con me in casa (Tende a 0)</span>
+            </div>
+            <div id="bcn-stress-sim"></div>
+            <div class="sim-controls">
+              <button type="button" class="btn btn-primary" onclick="bcnStressStart()">
+                <i class="bi bi-play-fill"></i> Simula Rientro da Lavoro
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="bcnStressReset()">
+                <i class="bi bi-arrow-counterclockwise"></i> Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="ks-cover-left">
+            <p class="kslide-lead">
+              Quando torni stanca dal lavoro e devi pure pensare a cena, faccende e solitudine, lo stress diverge. Con me che ti accolgo, decade subito verso zero.
+            </p>
+
+            <div class="card-formula">
+              <div class="header">
+                <i class="bi bi-calculator-fill"></i> Teorema Asintotico della Tranquillità
+              </div>
+              <div class="content">
+                <p>Senza di me: $S_{\text{sola}}(t) = S_0 \cdot e^{kt} \to +\infty$.</p>
+                <p>Con me a casa: $$\lim_{t \to \infty} S_{\text{con me}}(t) = S_0 \cdot e^{-\lambda t} = 0$$</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SLIDE 09 — TOP 7: FOTO ED EDITS PRO (Interactive Slider!)
+           ===================================================== -->
+      <section class="kslide" data-template="tpl-split-visual" data-slide-title="Top 7 · Foto ed edits da professionista" data-note="Falle trascinare col mouse o col dito il cursore sulla foto a destra per vedere la differenza tra uno scatto piatto e il tuo color grading professionale!">
+        <div class="kslide-meta">
+          <span class="kslide-pill amber"><i class="bi bi-camera-fill"></i> Top 07 / 10</span>
+          <span>Shooting &amp; Post-Produzione Pro</span>
+        </div>
+
+        <div class="ks-split-body">
+          <div>
+            <div class="ks-big-reason-num">#07</div>
+            <h2 class="kslide-title">Foto ed Edits Perché Sono Professionista in Materia</h2>
+            <p class="kslide-lead">
+              Non il classico ragazzo che taglia i piedi nelle foto: hai un fotografo ed editor esperto dedicato al tuo profilo per tutto il soggiorno.
+            </p>
+
+            <ul class="ks-feature-list">
+              <li>
+                <i class="bi bi-camera-reels-fill"></i>
+                <span><strong>Composizione &amp; Luce Perfetta:</strong> inquadrature studiate, gestione prospettiva e regia naturale nei posti più belli di Barcellona.</span>
+              </li>
+              <li>
+                <i class="bi bi-sliders"></i>
+                <span><strong>Editing &amp; Color Grading Inclusi:</strong> post-produzione professionale su luci, toni pelle e atmosfera pronta da pubblicare.</span>
+              </li>
+              <li>
+                <i class="bi bi-arrows-move"></i>
+                <span><strong>Prova tu stessa a destra:</strong> trascina il cursore sulla foto per confrontare il file grezzo col mio edit!</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ks-visual-frame ks-compare-photo" id="ks-photo-compare" role="slider" tabindex="0" aria-label="Confronta foto grezza e foto editata" aria-valuemin="6" aria-valuemax="94" aria-valuenow="55">
+            <img class="ks-photo-raw" src="assets/bcn-guell-photo.jpg" alt="Scatto originale non editato al Parc Güell">
+            <div class="ks-photo-graded-wrap" id="ks-photo-graded">
+              <img src="assets/bcn-guell-photo.jpg" alt="Scatto con color grading professionale caldo al Parc Güell">
+            </div>
+            <span class="ks-photo-badge-edit"><i class="bi bi-magic"></i> IL MIO EDIT PRO</span>
+            <span class="ks-photo-badge-raw">SCATTO RAW</span>
+            <div class="ks-photo-divider" id="ks-photo-divider">
+              <div class="ks-photo-knob"><i class="bi bi-arrows-expand-vertical"></i></div>
+            </div>
+            <div class="ks-visual-caption">
+              <span><i class="bi bi-hand-index-thumb"></i> Trascina per vedere il Color Grading</span>
+              <span>PRO WORKFLOW</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SLIDE 10 — TOP 8: PUOI VEDERMI PIÙ SPESSO (Template: tpl-split-visual)
+           ===================================================== -->
+      <section class="kslide" data-template="tpl-split-visual" data-slide-title="Top 8 · Puoi vedermi più spesso" data-note="Senza dover prenotare hotel ogni volta diventa facilissimo prendere un volo anche solo per pochi giorni e vedersi molto più spesso.">
+        <div class="kslide-meta">
+          <span class="kslide-pill"><i class="bi bi-calendar-heart-fill"></i> Top 08 / 10</span>
+          <span>Abbattimento Distanza</span>
+        </div>
+
+        <div class="ks-split-body">
+          <div class="ks-visual-frame">
+            <img src="assets/bcn-bunkers-sunset.jpg" alt="Tramonto dorato sui tetti di Barcellona e Sagrada Familia">
+            <div class="ks-visual-caption">
+              <span><i class="bi bi-airplane-fill"></i> Più weekend veri · Meno videochiamate</span>
+              <span>FREQUENZA MAX</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="ks-big-reason-num">#08</div>
+            <h2 class="kslide-title">Puoi Vedermi Molto Più Spesso</h2>
+            <p class="kslide-lead">
+              Poter stare da te trasforma ogni volo low-cost in un'occasione immediata per abbracciarci, senza dover aspettare mesi tra un incontro e l'altro.
+            </p>
+
+            <ul class="ks-feature-list">
+              <li>
+                <i class="bi bi-lightning-charge-fill"></i>
+                <span><strong>Zero Attrito Organizzativo:</strong> Risparmiamo giga di chiamate</span>
+              </li>
+              <li>
+                <i class="bi bi-clock-history"></i>
+                <span><strong>100% Tempo di Qualità:</strong> dal caffè appena svegli alla buonanotte, ogni singolo minuto a Barcellona lo viviamo insieme.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SLIDE 11 — TOP 9: SONO FEDELE E NON MORDO (Template: tpl-comparison)
+           ===================================================== -->
+      <section class="kslide" data-template="tpl-comparison" data-slide-title="Top 9 · Sono fedele e non mordo" data-note="Momento tenerezza + ironia: sei il ragazzo più fedele, tranquillo e innocuo del pianeta.">
+        <div>
+          <div class="kslide-meta">
+            <span class="kslide-pill emerald"><i class="bi bi-shield-heart"></i> Top 09 / 10</span>
+            <span>Certificato di Sicurezza &amp; Fedeltà</span>
+          </div>
+          <h2 class="kslide-title">Sono Fedele e Non Mordo</h2>
+        </div>
+
+        <div class="ks-compare-grid">
+          <div class="ks-compare-col is-negative">
+            <div class="ks-compare-header">
+              <i class="bi bi-bug-fill"></i>
+              <span>Rischi ed Effetti Collaterali Rilevati</span>
+            </div>
+            <ul class="ks-compare-list">
+              <li><i class="bi bi-x-circle-fill"></i> <span>Rischio morsi o aggressività: <strong>0.00% certificato</strong>.</span></li>
+              <li><i class="bi bi-x-circle-fill"></i> <span>Occhiate ad altre persone nel raggio di 500 km: <strong>inesistenti</strong>.</span></li>
+              <li><i class="bi bi-x-circle-fill"></i> <span>Drammi inutili o litigi per sciocchezze: <strong>non pervenuti</strong>.</span></li>
+              <li><i class="bi bi-x-circle-fill"></i> <span>Disordine lasciato in giro per la stanza: <strong>vietato per statuto</strong>.</span></li>
+            </ul>
+          </div>
+
+          <div class="ks-compare-col is-positive">
+            <div class="ks-compare-header">
+              <i class="bi bi-patch-check-fill"></i>
+              <span>Garanzie Ufficiali del Sottoscritto</span>
+            </div>
+            <ul class="ks-compare-list">
+              <li><i class="bi bi-check-circle-fill"></i> <span><strong>Fedeltà assoluta:</strong> Non ho altre side chick.</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span><strong>Docile e coccoloso:</strong> innocuo al 100%, al massimo ti rubo il braccio per dormire.</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span><strong>Affidabile sempre:</strong> Gli infedeli sono per i perdenti, e io non lo sono :).</span></li>
+              <li><i class="bi bi-check-circle-fill"></i> <span><strong>Buonumore contagioso:</strong> pronto a farti sorridere anche nelle giornate storte.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="kslide-meta">
+          <span>Audit Comportamentale Superato a Pieni Voti</span>
+          <span>Indice Affidabilità: 10 / 10</span>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SLIDE 12 — TOP 10: GUARDARE FILM INSIEME (Template: tpl-split-visual)
+           ===================================================== -->
+      <section class="kslide" data-template="tpl-split-visual" data-slide-title="Top 10 · Possiamo guardare film insieme" data-note="Chiudi in bellezza: dopo cena cinese e casa pulita, vi buttate sul divano sotto la coperta a guardare un bel film abbracciati.">
+        <div class="kslide-meta">
+          <span class="kslide-pill"><i class="bi bi-film"></i> Top 10 / 10</span>
+          <span>Il Finale Perfetto di Ogni Giornata</span>
+        </div>
+
+        <div class="ks-split-body">
+          <div>
+            <div class="ks-big-reason-num">#10</div>
+            <h2 class="kslide-title">Possiamo Guardare Film Insieme sul Divano</h2>
+            <p class="kslide-lead">
+              Possiamo recuperare tutta la serie di Marvel finalmente
+            </p>
+
+            <ul class="ks-feature-list">
+              <li>
+                <i class="bi bi-tv-fill"></i>
+                <span><strong>Cinema Casalingo Completo:</strong> Scrocchiamo il televistore</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ks-visual-frame">
+            <img src="assets/bcn-movie-night.jpg?v=2" alt="Salotto accogliente con divano pronto, coperta, popcorn e film Marvel sulla televisione">
+            <div class="ks-visual-caption">
+              <span><i class="bi bi-film"></i> Divano + Coperta + Maratona Marvel</span>
+              <span>SERATA PERFETTA</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SLIDE 13 — VERDETTO FINALE (Template: tpl-cta-decision)
+           ===================================================== -->
+      <section class="kslide" data-template="tpl-cta-decision" data-slide-title="Verdetto Finale & Approvazione" data-note="Passale i comandi per il verdetto ufficiale!">
+        <div class="ks-decision-wrap">
+          <span class="kslide-pill amber"><i class="bi bi-file-earmark-check-fill"></i> Delibera Finale</span>
+
+          <h2 class="kslide-title">Allora... Mi Ospiti da Te a Barcellona?</h2>
+          <p class="kslide-lead">
+            Cucina cinese, casa pulita, caffè dall'Italia, stress azzerato, foto professionali e film abbracciati: manca solo il tuo clic qui sotto.
+          </p>
+
+          <div class="ks-contract-card">
+            <div>
+              <span class="ks-meta-label">Pacchetto Incluso</span>
+              <span class="ks-meta-val"><i class="bi bi-fire"></i> Cinese, Pulizie &amp; Caffè</span>
+            </div>
+            <div>
+              <span class="ks-meta-label">Bonus Creativo</span>
+              <span class="ks-meta-val"><i class="bi bi-camera-fill"></i> Foto + Edits Pro</span>
+            </div>
+            <div>
+              <span class="ks-meta-label">Garanzia Sicurezza</span>
+              <span class="ks-meta-val"><i class="bi bi-shield-check"></i> Fedele &amp; Non Mordo</span>
+            </div>
+          </div>
+
+          <div class="ks-cta-actions">
+            <button type="button" class="ks-btn-approve" id="ks-btn-approve">
+              <i class="bi bi-heart-fill"></i>
+              <span>Approva Ospitalità a Barcellona</span>
+            </button>
+
+            <button type="button" class="ks-btn-runaway" id="ks-btn-runaway">
+              <i class="bi bi-x-circle"></i>
+              <span>Rifiuta visto</span>
+            </button>
+          </div>
+
+          <div class="ks-approval-banner" id="ks-approval-banner" role="status" aria-live="polite">
+            <i class="bi bi-suit-heart-fill"></i>
+            <span>Ospitalità approvata! Metto il caffè italiano in valigia e prenoto subito il volo per Barcellona!</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Floating Control Bar -->
+  <nav class="kslides-hud" aria-label="Controlli presentazione">
+    <button type="button" class="ks-icon-btn" id="ks-prev-btn" aria-label="Slide precedente">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <span class="kslides-counter" id="kslides-counter" aria-live="polite">01 / 13</span>
+
+    <button type="button" class="ks-icon-btn" id="ks-next-btn" aria-label="Slide successiva">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  </nav>
+
+  <!-- Modal nativa <dialog> per Panoramica Diapositive (Slide Sorter) -->
+  <dialog class="kslides-sorter" id="kslides-overview" closedby="any" aria-labelledby="kslides-overview-title">
+    <div class="ks-sorter-head">
+      <h1 id="kslides-overview-title"><i class="bi bi-grid-3x3-gap-fill"></i> Panoramica Top 10 (13 Slide)</h1>
+      <form method="dialog">
+        <button type="submit" class="ks-icon-btn" aria-label="Chiudi panoramica">
+          <i class="bi bi-x-lg"></i> Chiudi
+        </button>
+      </form>
+    </div>
+    <div class="ks-sorter-grid" id="kslides-sorter-grid"></div>
+  </dialog>
+
+  <!-- Pannello non-modale Popover origin-aware per le Note del Relatore -->
+  <dialog class="kslides-notes" id="kslides-notes" popover="auto" aria-labelledby="kslides-notes-title">
+    <div class="ks-sorter-head">
+      <h2 id="kslides-notes-title"><i class="bi bi-chat-quote-fill"></i> Note di Regia</h2>
+      <button type="button" class="ks-icon-btn" popovertarget="kslides-notes" popovertargetaction="hide" aria-label="Chiudi note">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <p class="ks-kpi-desc" id="kslides-notes-body"></p>
+  </dialog>
+
+  <!-- Script Condivisi (Regola shared/) -->
+  <script src="../shared/katchkit.js"></script>
+  <script src="../shared/animation.js"></script>
+  <script src="../shared/kslides.js"></script>
+  <script type="module" src="../shared/custom-diagrams.js"></script>
+</body>
+</html>
