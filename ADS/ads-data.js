@@ -166,5 +166,52 @@ const ADS_DATA = [
         "desc": "Fork-join work-span model, ideal-cache model, formal kd-tree definition, and weight-balancing."
       }
     ]
+  },
+  {
+    "id": "08",
+    "href": "semantic-operators.html",
+    "title": "Semantic Operators & LOTUS",
+    "theme": "purple",
+    "badge": "PVLDB '25",
+    "badgeClass": "ab-purple",
+    "ovSub": "Semantic Top-k · Semantic Group-by · Proxy Cascades · LOTUS System (Sec. 2.4, 3.3, 3.4, 4)",
+    "subs": [
+      {
+        "title": "Core Semantic Operators & Reference Algorithms",
+        "tag": "Sec. 2.4",
+        "desc": "Model-data independence, langex signatures, pairwise Quick-select Top-k, and 2-stage k-means Semantic Group-by."
+      },
+      {
+        "title": "Optimizing Semantic Group-by",
+        "tag": "Sec. 3.3",
+        "desc": "Embedding similarity proxy reuse, uniform sampling vs importance sampling, and statistical threshold tau with (gamma, delta) guarantees."
+      },
+      {
+        "title": "Optimizing Semantic Top-k",
+        "tag": "Sec. 3.4",
+        "desc": "Lossless (k + epsilon) embedding-guided pivot selection in Quick-select and adversarial worst-case analysis."
+      },
+      {
+        "title": "The LOTUS System, Datatypes & Operators API",
+        "tag": "Sec. 4",
+        "desc": "Pandas-like DataFrame API backed by vLLM and FAISS, semantic indices, sem_sim_join, sem_search (+ n_rerank), and sem_extract."
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "href": "../Semantic%20Operators%20and%20Their%20Optimization%20Enabling%20LLM-Based%20Data%20Processing%20with%20Accuracy%20Guarantees%20in%20LOTUS.pdf",
+    "title": "LOTUS: Semantic Operators (PDF)",
+    "theme": "purple",
+    "badge": "PDF · Paper",
+    "badgeClass": "ab-purple",
+    "ovSub": "LLM-Based Data Processing · Semantic Operators · Accuracy Guarantees in LOTUS",
+    "subs": [
+      {
+        "title": "Semantic Operators and Their Optimization in LOTUS",
+        "tag": "PDF",
+        "desc": "Paper PDF sull'ottimizzazione degli operatori semantici e il data processing basato su LLM con garanzie di accuratezza in LOTUS."
+      }
+    ]
   }
 ];

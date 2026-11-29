@@ -1,0 +1,553 @@
+/* ==========================================================================
+   KATCHKIT ACADEMIC LIGHT MODE — Presentation & Classroom Stylesheet
+   File: shared/katchkit-light.css
+   Designed for projector legibility (WCAG >= 4.5:1 text, >= 3:1 UI borders),
+   responsive container-query tables, and Emil Kowalski motion tokens.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Light Mode Palette ("Academic Paper & Projector") */
+  --lgt-bg: #f8fafc;
+  --lgt-surface: #ffffff;
+  --lgt-surface-subtle: #f1f5f9;
+  --lgt-border: #cbd5e1;
+  --lgt-border-strong: #94a3b8;
+  --lgt-text: #0f172a;
+  --lgt-text-secondary: #334155;
+  --lgt-text-muted: #64748b;
+
+  /* High-contrast Semantic Accents on White */
+  --lgt-violet: #5b21b6;
+  --lgt-violet-rgb: 91, 33, 182;
+  --lgt-blue: #1d4ed8;
+  --lgt-emerald: #047857;
+  --lgt-emerald-rgb: 4, 120, 87;
+  --lgt-amber: #b45309;
+  --lgt-amber-rgb: 180, 83, 9;
+  --lgt-coral: #dc2626;
+  --lgt-coral-rgb: 220, 38, 38;
+  --lgt-teal: #0e7490;
+  --lgt-teal-rgb: 14, 116, 144;
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+}
+
+/* Apply Light Mode whenever <meta name="color-scheme"> resolves to light */
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light {
+  --bg: var(--lgt-bg);
+  --bg-card: var(--lgt-surface);
+  --bg-card-hover: var(--lgt-surface-subtle);
+  --code-bg: #f1f5f9;
+  --border: var(--lgt-border);
+  --border-hover: var(--lgt-violet);
+  --text-primary: var(--lgt-text);
+  --text-secondary: var(--lgt-text-secondary);
+  --text-muted: var(--lgt-text-muted);
+  --accent: var(--lgt-violet);
+  --accent-soft: #6d28d9;
+  --green: var(--lgt-emerald);
+  --amber: var(--lgt-amber);
+  --coral: var(--lgt-coral);
+  --teal: var(--lgt-teal);
+  --kk-primary: var(--lgt-violet);
+  --kk-rgb: var(--lgt-violet-rgb);
+  --kk-grad-end: var(--lgt-blue);
+
+  background: var(--lgt-bg);
+  color: var(--lgt-text);
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light.dot-grid::before {
+  background-image: radial-gradient(circle, rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── 1. NAVBAR & SIDEBAR OVERRIDES FOR LIGHT MODE ────────── */
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light nav {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid var(--lgt-border);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light #sidebar-toggle:hover {
+  background: rgba(91, 33, 182, 0.08) !important;
+  color: var(--lgt-violet) !important;
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .nav-back {
+  color: var(--lgt-text-secondary);
+  background: var(--lgt-surface);
+  border-color: var(--lgt-border);
+  transition: transform 160ms var(--ease-out), border-color 180ms ease, color 180ms ease;
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .so-sidebar {
+  background: #ffffff;
+  border-right: 1px solid var(--lgt-border);
+  box-shadow: 6px 0 28px rgba(15, 23, 42, 0.09);
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .sb-link,
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .sb-sub-link {
+  color: var(--lgt-text-secondary);
+}
+
+/* Theme Switcher Pill inside Navbar */
+.kk-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), border-color 180ms ease, color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kk-theme-switch:hover,
+  .nav-back:hover {
+    border-color: var(--kk-primary);
+    color: var(--kk-primary);
+  }
+}
+
+.kk-theme-switch:active {
+  transform: scale(0.97);
+}
+
+/* ── 2. HERO & TYPOGRAPHY DISCIPLINE (frontend-design) ───── */
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .kk-hero-title,
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .topic-hero-title,
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .hero h1 {
+  background: linear-gradient(135deg, #0f172a 0%, #4c1d95 58%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.lotus-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+
+.lotus-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.section-block p,
+.section-block ul li,
+.section-block ol li {
+  max-width: 76ch;
+}
+
+.section-block h3 {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 1.75rem 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light code:not(pre code) {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #3730a3;
+  font-weight: 500;
+}
+
+/* ── 3. INDEX GRID & KATCHKIT SEMANTIC CARDS (LIGHT MODE) ── */
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .index-item {
+  background: #ffffff;
+  border: 1px solid var(--lgt-border);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: transform 160ms var(--ease-out), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .index-item:hover {
+    border-color: var(--lgt-violet);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(91, 33, 182, 0.08);
+  }
+}
+
+.index-item:active {
+  transform: scale(0.98);
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .card-def,
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .card-tip,
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .card-formula,
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .card-warning {
+  background: #ffffff;
+  border: 1px solid var(--lgt-border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .card-def {
+  --card-color: #047857;
+  --card-rgb: 4, 120, 87;
+  border-left: 4px solid #047857;
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .card-tip {
+  --card-color: #5b21b6;
+  --card-rgb: 91, 33, 182;
+  border-left: 4px solid #5b21b6;
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .card-formula {
+  --card-color: #b45309;
+  --card-rgb: 180, 83, 9;
+  border-left: 4px solid #b45309;
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .card-warning {
+  --card-color: #dc2626;
+  --card-rgb: 220, 38, 38;
+  border-left: 4px solid #dc2626;
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .card-def .header,
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .card-tip .header,
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .card-formula .header,
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .card-warning .header {
+  background: rgba(var(--card-rgb), 0.06);
+  border-bottom: 1px solid rgba(var(--card-rgb), 0.22);
+  box-shadow: none;
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .card-formula .content .formula-text {
+  color: #0f172a;
+}
+
+/* ── 4. CODE BLOCKS & PSEUDOCODE BOXES (LIGHT MODE) ──────── */
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .code-block {
+  background: #ffffff;
+  border: 1px solid var(--lgt-border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .code-header {
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--lgt-border);
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .code-filename {
+  color: #334155;
+  font-weight: 600;
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .code-body {
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.86rem;
+}
+
+.code-body .kw { color: #be123c; font-weight: 600; }
+.code-body .fn { color: #1d4ed8; font-weight: 600; }
+.code-body .str { color: #047857; }
+.code-body .cm { color: #64748b; font-style: italic; }
+.code-body .num { color: #b45309; font-weight: 600; }
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .code-body .kw { color: #fb7185; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .code-body .fn { color: #60a5fa; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .code-body .str { color: #34d399; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .code-body .cm { color: #94a3b8; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .code-body .num { color: #fbbf24; }
+
+/* ── 5. SIMULATIONS & MERMAID BOXES IN FULL LIGHT MODE ───── */
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .sim-container {
+  background: #ffffff;
+  border: 1px solid var(--lgt-border);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .sim-header {
+  color: var(--lgt-violet);
+  font-weight: 700;
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .sim-canvas {
+  background: #f8fafc;
+  border: 1px solid var(--lgt-border);
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .sim-step-badge {
+  color: var(--lgt-violet);
+  background: rgba(91, 33, 182, 0.07);
+  border-color: rgba(91, 33, 182, 0.28);
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .btn-primary {
+  background: var(--lgt-violet);
+  color: #ffffff;
+  transition: transform 160ms var(--ease-out), opacity 180ms ease;
+}
+
+:root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .btn-secondary {
+  background: #ffffff;
+  color: var(--lgt-text-secondary);
+  border: 1px solid var(--lgt-border-strong);
+  transition: transform 160ms var(--ease-out), border-color 180ms ease, background-color 180ms ease;
+}
+
+.btn-primary:active:not(:disabled),
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) body.academic-light .btn-secondary:hover:not(:disabled) {
+    background: #f1f5f9;
+    border-color: var(--lgt-violet);
+    color: var(--lgt-violet);
+  }
+}
+
+.diagram-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+.diagram-caption {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 0.85rem;
+}
+
+/* Operator Pair Comparison Grid (Section 4.2) */
+.op-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.op-pair-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem 1.35rem;
+}
+
+.op-pair-card h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  color: var(--kk-primary);
+  margin-bottom: 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.op-pair-card p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0;
+}
+
+@media (max-width: 780px) {
+  .op-pair-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── 6. RESPONSIVE DATA TABLES (modern-web-guidance: responsive-table) ── */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  margin: 1.5rem 0;
+}
+
+.table-wrapper:focus-visible {
+  outline: 2px solid var(--kk-primary);
+  outline-offset: 2px;
+}
+
+.academic-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.tbl-core-ops {
+  --label-2: "Description";
+  --label-3: "Formal Definition";
+  --label-4: "Reference Algorithm";
+}
+
+.tbl-topk-bench {
+  --label-2: "SciFact nDCG@10";
+  --label-3: "SciFact ET / Calls";
+  --label-4: "HellaSwag nDCG@10";
+  --label-5: "HellaSwag ET / Calls";
+}
+
+.academic-table caption {
+  padding: 0.85rem 1.1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card-hover);
+}
+
+.academic-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.academic-table thead th {
+  background: var(--bg-card-hover);
+  color: var(--kk-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.academic-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.academic-table tbody td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.academic-table tbody tr:last-child th,
+.academic-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@container (width < 640px) {
+  .academic-table,
+  .academic-table thead,
+  .academic-table tbody,
+  .academic-table tr,
+  .academic-table th,
+  .academic-table td {
+    display: block;
+  }
+
+  .academic-table thead {
+    display: none;
+  }
+
+  .academic-table tbody tr {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .academic-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    background: var(--bg-card-hover);
+  }
+
+  .academic-table tbody td:nth-child(2)::before {
+    content: var(--label-2, "") ": ";
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .academic-table tbody td:nth-child(3)::before {
+    content: var(--label-3, "") ": ";
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .academic-table tbody td:nth-child(4)::before {
+    content: var(--label-4, "") ": ";
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .academic-table tbody td:nth-child(5)::before {
+    content: var(--label-5, "") ": ";
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+}
+
+/* ── 7. FORCED COLORS & REDUCED MOTION (modern-web-guidance) ── */
+@media (forced-colors: active) {
+  .card-def,
+  .card-tip,
+  .card-formula,
+  .card-warning,
+  .sim-container,
+  .table-wrapper,
+  .op-pair-card {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .index-item,
+  .btn-primary,
+  .btn-secondary,
+  .kk-theme-switch {
+    transition-duration: 0ms;
+  }
+}

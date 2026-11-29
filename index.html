@@ -4,342 +4,408 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portale Corsi — Ingegneria Informatica</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="shared/katchkit.css">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("home-color-scheme") ?? "dark";
+    } catch (_) {}
+  </script>
+  <title>7Katch — Appunti e Simulazioni di Ingegneria Informatica</title>
+  <meta name="description"
+    content="Raccolta di appunti, dimostrazioni e simulazioni interattive per i corsi di Ingegneria Informatica: Sistemi Operativi, Advanced Database Systems, Teoria dei Circuiti, Ingegneria del Software e Controlli Automatici.">
+  <link rel="stylesheet" href="shared/home.css">
 </head>
 
-<body>
+<body class="home-body">
+  <div class="home-aurora" aria-hidden="true"></div>
+  <div class="home-dots" aria-hidden="true"></div>
 
-  <!-- NAV -->
-  <nav class="home-nav">
-    <a href="#" class="nav-logo">// portale-corsi</a>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="#materie">Materie</a></li>
-      </ul>
-      <span class="nav-badge">A.A. 2024–25</span>
+  <!-- Barra superiore compatta -->
+  <header class="home-topbar">
+    <div class="home-topbar-inner">
+      <a href="index.html" class="home-brand">
+        <span class="home-brand-mark">7K</span>
+        <span>Appunti di Ingegneria Informatica</span>
+      </a>
+
+      <div class="home-topbar-right">
+        <span class="home-stat-summary">5 corsi · 37 capitoli</span>
+        <button type="button" class="home-theme-btn" id="home-theme-toggle" aria-label="Cambia tema colore">
+          <i class="bi bi-sun-fill" aria-hidden="true"></i> <span>Chiaro</span>
+        </button>
+      </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- HERO -->
-  <div class="hero-home">
-    <div class="hero-glow"></div>
+  <main class="home-main">
 
-    <span class="hero-eyebrow">Portale didattico</span>
-
-    <p class="hero-greeting type-animation" style="opacity: 0;">// benvenuto nel portale degli appunti</p>
-
-    <h1>
-      <span class="word-light">Studia</span><br>
-      <span class="word-accent" data-text="meglio.">meglio.</span>
-    </h1>
-
-    <p class="hero-sub">
-      Appunti, concetti, pattern e risorse organizzate per ogni materia del tuo percorso universitario. Tutto in un
-      posto, sempre disponibile.
-    </p>
-
-    <div class="hero-cta">
-      <a href="#materie" class="btn-primary btn">Vai alle materie</a>
-    </div>
-
-    <div class="scroll-hint">
-      <div class="scroll-hint-line"></div>
-      scroll
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- MATERIE -->
-  <div class="materie-section" id="materie">
-    <div class="section-header">
+    <!-- Intestazione cromatica + Ricerca istantanea su tutti i capitoli -->
+    <section class="home-masthead hm-enter-1" aria-labelledby="home-title">
       <div>
-        <div class="section-eyebrow">Percorso di studio</div>
-        <h2 class="section-title">Materie disponibili</h2>
+        <h1 class="home-h1" id="home-title">Appunti, schemi e laboratori interattivi</h1>
+        <p class="home-lead">
+          Dispense scritte durante i corsi universitari con dimostrazioni formali, esempi di codice e simulazioni passo-passo su algoritmi spaziali, scheduling del kernel e reti elettriche.
+        </p>
       </div>
-      <span class="materie-count">2 attive · 3 in arrivo</span>
-    </div>
 
-    <div class="materie-grid">
+      <div class="search-wrap">
+        <div class="search-box">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="home-search-input"
+            class="search-input"
+            placeholder="Cerca un argomento (es. kdtree, deadlock, LOTUS, fasori)..."
+            autocomplete="off"
+            aria-label="Cerca tra tutti i corsi e i capitoli"
+            aria-controls="home-search-results"
+            aria-expanded="false">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+        <div class="search-results" id="home-search-results" role="listbox" aria-label="Risultati ricerca"></div>
+      </div>
+    </section>
 
-      <!-- ── ATTIVA 1: Ingegneria del Software ─────────────────── -->
-      <a href="/EDIDS/" class="materia-card featured">
-        <div class="featured-left">
-          <div class="card-top">
-            <div class="card-icon icon-purple">SW</div>
-            <span class="card-status status-active">Disponibile</span>
-          </div>
-          <div class="card-sigla">EDIDS · Ingegneria del Software</div>
-          <div class="card-title">Ingegneria del Software</div>
-          <div class="card-desc">
-            Progettazione e architettura del software orientato agli oggetti. Pattern GoF, principi GRASP, Singleton e
-            molto altro. Il punto di partenza per scrivere codice che scala.
-          </div>
-          <div class="card-tags">
-            <span class="tag">GRASP</span>
-            <span class="tag">GoF</span>
-            <span class="tag">Design Patterns</span>
-            <span class="tag">OOP</span>
-            <span class="tag">Singleton</span>
-            <span class="tag">UML</span>
-          </div>
-          <div class="card-footer">
-            <span class="card-meta">9 principi · 23 pattern</span>
-            <div class="card-arrow"><i class="bi bi-arrow-right"></i></div>
-          </div>
-        </div>
-        <div class="featured-right">
-          <div class="featured-stats">
-            <div class="featured-stat">
-              <span class="featured-stat-label">argomenti</span>
-              <span class="featured-stat-value">GRASP · GoF · Singleton</span>
-            </div>
-            <div class="featured-stat">
-              <span class="featured-stat-label">livello</span>
-              <span class="featured-stat-value">Triennale · Anno 2</span>
-            </div>
-            <div class="featured-stat">
-              <span class="featured-stat-label">stato</span>
-              <span class="featured-stat-value" style="color: var(--green);">● Aggiornato</span>
-            </div>
-          </div>
-        </div>
-      </a>
+    <!-- Showcase Carosello Animato (Slide + Fade-in / Fade-out) -->
+    <section class="showcase-wrap hm-enter-2" aria-label="Laboratori interattivi in evidenza">
+      <div class="showcase-stage">
 
-      <!-- ── ATTIVA 2: Sistemi Operativi ───────────────────────── -->
-      <a href="/SO/" class="materia-card featured">
-        <div class="featured-left">
-          <div class="card-top">
-            <div class="card-icon icon-amber">SO</div>
-            <span class="card-status status-active">Disponibile</span>
+        <!-- Slide 1: LOTUS Semantic Operators -->
+        <article class="showcase-slide theme-lotus is-active">
+          <div>
+            <span class="showcase-badge"><i class="bi bi-stars" aria-hidden="true"></i> ADS · PVLDB 2025</span>
+            <h2 class="showcase-title">Semantic Operators &amp; LOTUS System</h2>
+            <p class="showcase-desc">
+              Query dichiarative in linguaggio naturale su tabelle strutturate e testo libero con garanzie statistiche di accuratezza, Quick-select Top-k e cascate proxy su vLLM e FAISS.
+            </p>
+            <a href="ADS/argomenti/semantic-operators.html" class="showcase-cta">
+              <span>Apri le simulazioni LOTUS</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
           </div>
-          <div class="card-sigla">SO · Sistemi Operativi</div>
-          <div class="card-title">Sistemi Operativi</div>
-          <div class="card-desc">
-            Come funziona il software al livello più basso: processi, thread, scheduling CPU, gestione della memoria
-            fisica e virtuale, filesystem e sicurezza.
-          </div>
-          <div class="card-tags">
-            <span class="tag">Processi</span>
-            <span class="tag">Thread</span>
-            <span class="tag">CPU Scheduling</span>
-            <span class="tag">Memoria</span>
-            <span class="tag">Deadlock</span>
-            <span class="tag">File System</span>
-          </div>
-          <div class="card-footer">
-            <span class="card-meta">13 argomenti · 60+ subtopic</span>
-            <div class="card-arrow"><i class="bi bi-arrow-right"></i></div>
-          </div>
-        </div>
-        <div class="featured-right">
-          <div class="featured-stats">
-            <div class="featured-stat">
-              <span class="featured-stat-label">argomenti</span>
-              <span class="featured-stat-value">CPU · RAM · Embedded</span>
-            </div>
-            <div class="featured-stat">
-              <span class="featured-stat-label">livello</span>
-              <span class="featured-stat-value">Triennale · Anno 2</span>
-            </div>
-            <div class="featured-stat">
-              <span class="featured-stat-label">stato</span>
-              <span class="featured-stat-value" style="color: var(--green);">● Aggiornato</span>
-            </div>
-          </div>
-        </div>
-      </a>
 
+          <div class="showcase-graphic" aria-hidden="true">
+            <div class="sg-row">
+              <span>papers_df.sem_topk(K=3)</span>
+              <span class="sg-tag violet">Pivot (k+e)</span>
+            </div>
+            <div class="sg-row">
+              <span>papers_df.sem_group_by(C=5)</span>
+              <span class="sg-tag cyan">sim &gt; tau</span>
+            </div>
+            <div class="sg-row">
+              <span>Guarantee P[Acc &gt;= gamma]</span>
+              <span class="sg-tag emerald">1 - delta</span>
+            </div>
+          </div>
+        </article>
 
-      <!-- ── ATTIVA 2: Fondamenti di controlli automatici ───────────────────────── -->
-      <a href="/FCA/fca.html" class="materia-card featured">
-        <div class="featured-left">
-          <div class="card-top">
-            <div class="card-icon icon-coral">FCA</div>
-            <span class="card-status status-active">Disponibile</span>
+        <!-- Slide 2: kd-tree & Parallel Pkd-tree -->
+        <article class="showcase-slide theme-kdtree">
+          <div>
+            <span class="showcase-badge"><i class="bi bi-bounding-box-circles" aria-hidden="true"></i> ADS · SIGMOD 2025</span>
+            <h2 class="showcase-title">Indici Spaziali: kd-tree &amp; Parallel Pkd-tree</h2>
+            <p class="showcase-desc">
+              Dalla partizione cartesiana 2D con pruning Nearest Neighbor fino agli aggiornamenti batch paralleli con analisi work-span e complessità nel modello Ideal-Cache.
+            </p>
+            <a href="ADS/argomenti/06-kdtree-intro.html" class="showcase-cta">
+              <span>Esplora kd-tree 2D</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
           </div>
-          <div class="card-sigla">FCA · Fondamenti di controlli automatici</div>
-          <div class="card-title">Fondamenti di controlli automatici</div>
-          <div class="card-desc">
-            Modelli, analisi e controlli
-          </div>
-          <div class="card-tags">
-            <span class="tag">Modello di trasferimento continuo</span>
-            <span class="tag">Modello di trasferimento discreto</span>
-            <span class="tag">Modello di relazione</span>
-            <span class="tag">Modello fisico</span>
-            <span class="tag">Modello lineare</span>
-          </div>
-          <div class="card-footer">
-            <span class="card-meta">5 argomenti · 2 subtopic</span>
-            <div class="card-arrow"><i class="bi bi-arrow-right"></i></div>
-          </div>
-        </div>
-        <div class="featured-right">
-          <div class="featured-stats">
-            <div class="featured-stat">
-              <span class="featured-stat-label">argomenti</span>
-              <span class="featured-stat-value">Modelli · Analisi · Controlli</span>
-            </div>
-            <div class="featured-stat">
-              <span class="featured-stat-label">livello</span>
-              <span class="featured-stat-value">Triennale · Anno 2</span>
-            </div>
-            <div class="featured-stat">
-              <span class="featured-stat-label">stato</span>
-              <span class="featured-stat-value" style="color: var(--amber);">● in corso</span>
-            </div>
-          </div>
-        </div>
-      </a>
 
+          <div class="showcase-graphic" aria-hidden="true">
+            <div class="sg-row">
+              <span>Split alternati X / Y</span>
+              <span class="sg-tag cyan">O(log n)</span>
+            </div>
+            <div class="sg-row">
+              <span>Range Query 2D</span>
+              <span class="sg-tag emerald">O(sqrt(n))</span>
+            </div>
+            <div class="sg-row">
+              <span>Batch Update Pkd-tree</span>
+              <span class="sg-tag violet">alpha-balance</span>
+            </div>
+          </div>
+        </article>
 
-      <!-- ── ATTIVA 4: Teoria dei Circuiti ───────────────────────── -->
-      <a href="/TDC/" class="materia-card featured">
-        <div class="featured-left">
-          <div class="card-top">
-            <div class="card-icon"
-              style="color: #60a5fa; border: 1px solid rgba(96,165,250,0.3); background: rgba(96,165,250,0.1);">TDC
-            </div>
-            <span class="card-status status-active">Disponibile</span>
+        <!-- Slide 3: Sistemi Operativi & CPU Scheduling -->
+        <article class="showcase-slide theme-kernel">
+          <div>
+            <span class="showcase-badge"><i class="bi bi-cpu-fill" aria-hidden="true"></i> Sistemi Operativi</span>
+            <h2 class="showcase-title">CPU Scheduling, Deadlock e Memoria Virtuale</h2>
+            <p class="showcase-desc">
+              Simulazioni animate con P5.js e GSAP su code di scheduling con prelazione, Algoritmo del Banchiere, traduzione degli indirizzi tramite TLB e sostituzione pagine.
+            </p>
+            <a href="SO/argomenti/04-cpu-scheduling.html" class="showcase-cta">
+              <span>Vai a CPU Scheduling</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
           </div>
-          <div class="card-sigla">TDC · Teoria dei Circuiti</div>
-          <div class="card-title">Teoria dei Circuiti</div>
-          <div class="card-desc">
-            Analisi delle reti elettriche lineari, a partire dalle grandezze fondamentali, topologia delle reti, teoremi
-            principali e comportamento in regime stazionario, transitorio e sinusoidale.
-          </div>
-          <div class="card-tags">
-            <span class="tag"
-              style="color: #60a5fa; border-color: rgba(96,165,250,0.3); background: rgba(96,165,250,0.1);">Bipoli</span>
-            <span class="tag"
-              style="color: #60a5fa; border-color: rgba(96,165,250,0.3); background: rgba(96,165,250,0.1);">Reti</span>
-            <span class="tag"
-              style="color: #60a5fa; border-color: rgba(96,165,250,0.3); background: rgba(96,165,250,0.1);">Teoremi</span>
-            <span class="tag"
-              style="color: #60a5fa; border-color: rgba(96,165,250,0.3); background: rgba(96,165,250,0.1);">Transitori</span>
-            <span class="tag"
-              style="color: #60a5fa; border-color: rgba(96,165,250,0.3); background: rgba(96,165,250,0.1);">Fasori</span>
-          </div>
-          <div class="card-footer">
-            <span class="card-meta">10 argomenti · 80+ subtopic</span>
-            <div class="card-arrow"><i class="bi bi-arrow-right"></i></div>
-          </div>
-        </div>
-        <div class="featured-right">
-          <div class="featured-stats">
-            <div class="featured-stat">
-              <span class="featured-stat-label">argomenti</span>
-              <span class="featured-stat-value">Basi · Reti · Regimi</span>
-            </div>
-            <div class="featured-stat">
-              <span class="featured-stat-label">livello</span>
-              <span class="featured-stat-value">Triennale · Anno 2</span>
-            </div>
-            <div class="featured-stat">
-              <span class="featured-stat-label">stato</span>
-              <span class="featured-stat-value" style="color: var(--green);">● Aggiornato</span>
-            </div>
-          </div>
-        </div>
-      </a>
 
+          <div class="showcase-graphic" aria-hidden="true">
+            <div class="sg-row">
+              <span>P1 · Round Robin (q = 4ms)</span>
+              <span class="sg-tag amber">RUNNING</span>
+            </div>
+            <div class="sg-row">
+              <span>P2 · Shortest Remaining Time</span>
+              <span class="sg-tag cyan">READY</span>
+            </div>
+            <div class="sg-row">
+              <span>Page Table + TLB Hit</span>
+              <span class="sg-tag coral">Belady Plot</span>
+            </div>
+          </div>
+        </article>
 
-      <!-- ── IN ARRIVO: 3 card piccole sulla stessa riga ────────── -->
-      <div class="materia-card disabled">
-        <div class="card-top">
-          <div class="card-icon icon-teal">BD</div>
-          <span class="card-status status-soon">In arrivo</span>
+        <!-- Slide 4: Teoria dei Circuiti -->
+        <article class="showcase-slide theme-circuits">
+          <div>
+            <span class="showcase-badge"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Teoria dei Circuiti</span>
+            <h2 class="showcase-title">Reti Lineari, Transitori RC/RL e Fasori</h2>
+            <p class="showcase-desc">
+              Percorso completo in 10 capitoli dalle leggi di Kirchhoff su grafi ai circuiti equivalenti di Thévenin e Norton, fino all'analisi energetica in regime sinusoidale.
+            </p>
+            <a href="TDC/argomenti/10-regime-sinusoidale.html" class="showcase-cta">
+              <span>Apri Regime Sinusoidale</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="showcase-graphic" aria-hidden="true">
+            <div class="sg-row">
+              <span>Equivalente di Thévenin</span>
+              <span class="sg-tag blue">V_th, R_eq</span>
+            </div>
+            <div class="sg-row">
+              <span>Transitorio del I ordine</span>
+              <span class="sg-tag amber">e^(-t / tau)</span>
+            </div>
+            <div class="sg-row">
+              <span>Teorema di Boucherot</span>
+              <span class="sg-tag violet">P + jQ</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Controlli Slide Showcase -->
+      <div class="showcase-bar">
+        <div class="showcase-tabs" role="tablist" aria-label="Seleziona slide laboratorio">
+          <button type="button" class="showcase-tab" role="tab" aria-selected="true">
+            <span class="tab-dot violet"></span>01 LOTUS
+          </button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false">
+            <span class="tab-dot cyan"></span>02 kd-tree
+          </button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false">
+            <span class="tab-dot amber"></span>03 Kernel SO
+          </button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false">
+            <span class="tab-dot blue"></span>04 Circuiti
+          </button>
         </div>
-        <div class="card-sigla">· Basi di Dati</div>
-        <div class="card-title">Basi di Dati</div>
-        <div class="card-desc">
-          SQL, modello relazionale, normalizzazione, transazioni e sistemi DBMS. Dall'ER diagram alla query ottimizzata.
+
+        <div class="showcase-controls">
+          <button type="button" class="showcase-ctrl-btn" id="sc-prev" aria-label="Slide precedente">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="showcase-ctrl-btn" id="sc-pause" aria-label="Metti in pausa slide">
+            <i class="bi bi-pause-fill" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="showcase-ctrl-btn" id="sc-next" aria-label="Slide successiva">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
         </div>
-        <div class="card-tags">
-          <span class="tag">SQL</span>
-          <span class="tag">ER</span>
-          <span class="tag">Normalizzazione</span>
-          <span class="tag">DBMS</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-meta">presto disponibile</span>
-          <div class="card-arrow"><i class="bi bi-arrow-right"></i></div>
+      </div>
+    </section>
+
+    <!-- Griglia principale dei 5 corsi attivi con filtri animati -->
+    <section class="courses-section hm-enter-3" aria-labelledby="courses-heading">
+      <div class="courses-toolbar">
+        <h2 class="section-h2" id="courses-heading">Esplora i corsi</h2>
+
+        <div class="filter-bar" role="group" aria-label="Filtra corsi per area">
+          <button type="button" class="filter-pill is-active" data-filter="all">Tutti (5)</button>
+          <button type="button" class="filter-pill" data-filter="data-sw">Dati &amp; Software</button>
+          <button type="button" class="filter-pill" data-filter="systems">Sistemi &amp; Kernel</button>
+          <button type="button" class="filter-pill" data-filter="hw-ctrl">Circuiti &amp; Controlli</button>
         </div>
       </div>
 
-      <div class="materia-card disabled">
-        <div class="card-top">
-          <div class="card-icon icon-coral">RE</div>
-          <span class="card-status status-soon">In arrivo</span>
-        </div>
-        <div class="card-sigla">· Reti di Calcolatori</div>
-        <div class="card-title">Reti di Calcolatori</div>
-        <div class="card-desc">
-          Modello ISO/OSI, TCP/IP, routing, DNS, HTTP e protocolli di rete. Come i dati viaggiano da A a B.
-        </div>
-        <div class="card-tags">
-          <span class="tag">TCP/IP</span>
-          <span class="tag">OSI</span>
-          <span class="tag">Routing</span>
-          <span class="tag">HTTP</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-meta">presto disponibile</span>
-          <div class="card-arrow"><i class="bi bi-arrow-right"></i></div>
-        </div>
+      <div class="courses-grid">
+
+        <!-- 1. Advanced Database Systems (ADS) -->
+        <article class="course-card accent-cyan" data-category="data-sw">
+          <div>
+            <div class="course-head">
+              <span class="course-badge-group">
+                <span class="course-icon"><i class="bi bi-database-fill" aria-hidden="true"></i></span>
+                <span class="course-code">ADS</span>
+              </span>
+              <span class="course-count">8 moduli + paper</span>
+            </div>
+            <a href="ADS/index.html" class="course-title-link">
+              <span>Advanced Database Systems</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+            <p class="course-desc">
+              Architettura dei DBMS, progettazione E-R, query SQL e strutture avanzate per dati multidimensionali e non strutturati: indici spaziali kd-tree, Pkd-tree paralleli e operatori semantici basati su LLM in LOTUS.
+            </p>
+          </div>
+
+          <div class="course-jumps" aria-label="Capitoli diretti ADS">
+            <a href="ADS/argomenti/06-kdtree-intro.html" class="chapter-chip">06b kd-tree</a>
+            <a href="ADS/argomenti/07-pkd-tree.html" class="chapter-chip">07 Pkd-tree</a>
+            <a href="ADS/argomenti/semantic-operators.html" class="chapter-chip">08 LOTUS</a>
+            <a href="ADS/index.html" class="chapter-chip chip-all">Indice completo</a>
+          </div>
+        </article>
+
+        <!-- 2. Sistemi Operativi (SO) -->
+        <article class="course-card accent-amber" data-category="systems">
+          <div>
+            <div class="course-head">
+              <span class="course-badge-group">
+                <span class="course-icon"><i class="bi bi-cpu-fill" aria-hidden="true"></i></span>
+                <span class="course-code">SO</span>
+              </span>
+              <span class="course-count">14 capitoli</span>
+            </div>
+            <a href="SO/index.html" class="course-title-link">
+              <span>Sistemi Operativi</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+            <p class="course-desc">
+              Gestione di processi e thread, algoritmi di CPU scheduling, semafori e deadlock, paginazione e memoria virtuale, sottosistema di I/O, file system, sistemi real-time embedded e laboratori POSIX.
+            </p>
+          </div>
+
+          <div class="course-jumps" aria-label="Capitoli diretti Sistemi Operativi">
+            <a href="SO/argomenti/02-processi.html" class="chapter-chip">02 Processi</a>
+            <a href="SO/argomenti/04-cpu-scheduling.html" class="chapter-chip">04 Scheduling</a>
+            <a href="SO/argomenti/06-deadlocks.html" class="chapter-chip">06 Deadlocks</a>
+            <a href="SO/argomenti/08-virtual-memory.html" class="chapter-chip">08 Virtual Mem</a>
+            <a href="SO/index.html" class="chapter-chip chip-all">Tutti i 14</a>
+          </div>
+        </article>
+
+        <!-- 3. Teoria dei Circuiti (TDC) -->
+        <article class="course-card accent-blue" data-category="hw-ctrl">
+          <div>
+            <div class="course-head">
+              <span class="course-badge-group">
+                <span class="course-icon"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></span>
+                <span class="course-code">TDC</span>
+              </span>
+              <span class="course-count">10 capitoli</span>
+            </div>
+            <a href="TDC/index.html" class="course-title-link">
+              <span>Teoria dei Circuiti</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+            <p class="course-desc">
+              Grandezze elettriche, leggi di Kirchhoff e topologia dei grafi, teoremi di sostituzione, sovrapposizione, Thévenin e Norton, matrici dei doppi bipoli, transitori RC/RL e analisi sinusoidale con i fasori.
+            </p>
+          </div>
+
+          <div class="course-jumps" aria-label="Capitoli diretti Teoria dei Circuiti">
+            <a href="TDC/argomenti/04-topologia-reti.html" class="chapter-chip">04 Kirchhoff</a>
+            <a href="TDC/argomenti/06-analisi-teoremi.html" class="chapter-chip">06 Thévenin</a>
+            <a href="TDC/argomenti/09-regime-transitorio.html" class="chapter-chip">09 Transitori</a>
+            <a href="TDC/argomenti/10-regime-sinusoidale.html" class="chapter-chip">10 Fasori</a>
+            <a href="TDC/index.html" class="chapter-chip chip-all">Tutti i 10</a>
+          </div>
+        </article>
+
+        <!-- 4. Ingegneria del Software (EDIDS) -->
+        <article class="course-card accent-violet" data-category="data-sw">
+          <div>
+            <div class="course-head">
+              <span class="course-badge-group">
+                <span class="course-icon"><i class="bi bi-diagram-3-fill" aria-hidden="true"></i></span>
+                <span class="course-code">EDIDS</span>
+              </span>
+              <span class="course-count">8 capitoli + progetto</span>
+            </div>
+            <a href="EDIDS/index.html" class="course-title-link">
+              <span>Ingegneria del Software</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+            <p class="course-desc">
+              Ciclo di vita agile e iterativo, ingegneria dei requisiti, stili architetturali, modellazione UML, principi GRASP e pattern GoF, pipeline di testing DevOps e distribuzione su infrastruttura AWS.
+            </p>
+          </div>
+
+          <div class="course-jumps" aria-label="Capitoli diretti Ingegneria del Software">
+            <a href="EDIDS/argomenti/03-ingegneria-requisiti.html" class="chapter-chip">03 Requisiti</a>
+            <a href="EDIDS/argomenti/04-architettura.html" class="chapter-chip">04 Architettura</a>
+            <a href="EDIDS/argomenti/05-modellazione-design.html" class="chapter-chip">05 GRASP &amp; GoF</a>
+            <a href="EDIDS/progetto.html" class="chapter-chip">Progetto</a>
+            <a href="EDIDS/index.html" class="chapter-chip chip-all">Indice</a>
+          </div>
+        </article>
+
+        <!-- 5. Fondamenti di Controlli Automatici (FCA) -->
+        <article class="course-card accent-coral span-full" data-category="hw-ctrl">
+          <div>
+            <div class="course-head">
+              <span class="course-badge-group">
+                <span class="course-icon"><i class="bi bi-sliders" aria-hidden="true"></i></span>
+                <span class="course-code">FCA · In stesura</span>
+              </span>
+              <span class="course-count">2 capitoli pubblicati</span>
+            </div>
+            <a href="FCA/fca.html" class="course-title-link">
+              <span>Fondamenti di Controlli Automatici</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+            <p class="course-desc">
+              Modellazione matematica dei sistemi dinamici a flusso continuo, rappresentazione in spazio di stato e sistemi a decisione in tempo discreto.
+            </p>
+          </div>
+
+          <div class="course-jumps" aria-label="Capitoli diretti Controlli Automatici">
+            <a href="FCA/argomenti/01-flusso-continuo.html" class="chapter-chip">01 Flusso continuo</a>
+            <a href="FCA/argomenti/02-decisione-td.html" class="chapter-chip">02 Tempo discreto</a>
+            <a href="FCA/fca.html" class="chapter-chip chip-all">Apri corso</a>
+          </div>
+        </article>
+
       </div>
 
-      <div class="materia-card disabled">
-        <div class="card-top">
-          <div class="card-icon icon-purple">AI</div>
-          <span class="card-status status-soon">In arrivo</span>
+      <!-- Corsi futuri -->
+      <details class="home-upcoming hm-enter-4">
+        <summary>
+          <span>Appunti previsti nei prossimi semestri</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </summary>
+        <div class="home-upcoming-list">
+          <span><strong>Reti di Calcolatori:</strong> pila TCP/IP, instradamento, DNS e protocolli applicativi.</span>
+          <span><strong>Intelligenza Artificiale:</strong> ricerca euristica, apprendimento automatico e agenti.</span>
         </div>
-        <div class="card-sigla">· In <span class="tag">Agenti</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-meta">presto disponibile</span>
-          <div class="card-arrow"><i class="bi bi-arrow-right"></i></div>
-        </div>
-      </div>
+      </details>
+    </section>
 
-    </div>
-  </div>
+  </main>
 
-  <hr class="divider">
-
-  <!-- FOOTER -->
   <footer class="home-footer">
-    <p>// portale-corsi · Ingegneria Informatica · A.A. 2024–25</p>
-    <p style="margin-top: 8px;">
-      <a href="/EDIDS/">Ingegneria del Software</a>
-      &nbsp;·&nbsp;
-      <a href="/SO/">Sistemi Operativi</a>
-      &nbsp;·&nbsp;
-      <span style="color: var(--text-muted);">Basi di Dati</span>
-      &nbsp;·&nbsp;
-      <span style="color: var(--text-muted);">Reti</span>
-      &nbsp;·&nbsp;
-      <span style="color: var(--text-muted);">Intelligenza Artificiale</span>
-    </p>
+    <div class="home-footer-inner">
+      <span>7Katch · Appunti di Ingegneria Informatica</span>
+      <nav class="home-footer-links" aria-label="Collegamenti rapidi ai corsi">
+        <a href="ADS/index.html">ADS</a>
+        <a href="SO/index.html">Sistemi Operativi</a>
+        <a href="TDC/index.html">Teoria dei Circuiti</a>
+        <a href="EDIDS/index.html">Ingegneria del Software</a>
+        <a href="FCA/fca.html">Controlli Automatici</a>
+      </nav>
+    </div>
   </footer>
 
-  <script>
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        e.preventDefault();
-        const target = document.querySelector(a.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-  </script>
-
-  <script src="shared/katchkit.js"></script>
+  <script src="shared/home.js"></script>
 </body>
 
 </html>

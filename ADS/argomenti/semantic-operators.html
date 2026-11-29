@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("lotus-ads-scheme") ?? "light";
+    } catch (_) {}
+  </script>
+  <title>Semantic Top-k, Group-by &amp; the LOTUS System — ADS</title>
+  <meta name="description"
+    content="Academic presentation of Semantic Operators and LOTUS (Patel et al., PVLDB 2025): Core Semantic Operators (Sec. 2.4), Optimizing Semantic Group-by (Sec. 3.3), Optimizing Semantic Top-k (Sec. 3.4), and The LOTUS System architecture & API (Sec. 4).">
+  <link rel="stylesheet" href="../../shared/katchkit.css">
+  <link rel="stylesheet" href="../../shared/katchkit-light.css">
+  <script src="../../shared/animation.js"></script>
+  <script src="../ads-data.js"></script>
+  <script>window.PAGE_DATA = ADS_DATA;</script>
+</head>
+
+<body class="academic-light dot-grid theme-purple">
+
+  <aside class="so-sidebar">
+    <div class="sb-label">Course Modules</div>
+    <ul class="sb-pages"></ul>
+
+    <div class="sb-label">On This Page</div>
+    <ul class="sb-sections"></ul>
+  </aside>
+
+  <site-navbar
+    logo-text="// ADS · LOTUS &amp; Semantic Operators"
+    back-url="../index.html"
+    back-text="ADS Index">
+  </site-navbar>
+
+  <!-- HERO -->
+  <div class="kk-hero">
+    <div class="kk-hero-glow"></div>
+    <span class="kk-hero-eyebrow">PVLDB 2025 · Patel, Jha, Pan, Gupta, Asawa, Guestrin &amp; Zaharia</span>
+    <h1 class="kk-hero-title">Semantic Top-k, Group-by &amp; LOTUS</h1>
+    <p class="kk-hero-sub">
+      Enabling declarative LLM-based bulk data processing with statistical accuracy guarantees: reference algorithms, embedding-guided Quick-select, proxy-cascade clustering, and the LOTUS DataFrame engine.
+    </p>
+    <div class="lotus-hero-meta">
+      <span class="lotus-meta-pill"><i class="bi bi-journal-code"></i> Sections 2.4, 3.3, 3.4 &amp; 4</span>
+      <span class="lotus-meta-pill"><i class="bi bi-shield-check"></i> Accuracy Target \(\gamma\) w.p. \(1 - \delta\)</span>
+      <span class="lotus-meta-pill"><i class="bi bi-lightning-charge-fill"></i> Up to 1,000x Optimizer Speedup</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <main class="content-wrap">
+    <div class="nav-breadcrumb">
+      <a href="../../index.html">7Katch.github.io</a><span>/</span>
+      <a href="../index.html">ADS</a><span>/</span>
+      <span>Semantic Operators &amp; LOTUS</span>
+    </div>
+
+    <!-- Auto-Generated Navigation Grid & Sidebar (KatchKit Single Source of Truth) -->
+    <div class="index-grid" data-prefix="08">
+      <ul>
+        <li>Foundations: Model-Data Independence &amp; Guarantees</li>
+        <li>Core Semantic Operators Overview (Sec. 2.4)</li>
+        <li>Semantic Top-k Reference Algorithm (Sec. 2.4)</li>
+        <li>Semantic Group-by Reference Algorithm (Sec. 2.4)</li>
+        <li>Optimizing Semantic Group-by (Sec. 3.3)</li>
+        <li>Optimizing Semantic Top-k (Sec. 3.4)</li>
+        <li>The LOTUS System, Datatypes &amp; API (Sec. 4)</li>
+      </ul>
+    </div>
+
+    <!-- =================================================================
+         SECTION 1 — FOUNDATIONS (Context from Sec. 2.1 - 2.3)
+         ================================================================= -->
+    <section class="section-block" id="section-1">
+      <h2>
+        <span class="dot"></span>
+        Foundations: Model-Data Independence &amp; Guarantees
+        <span class="sub-tag">Sec. 2.1 – 2.3</span>
+      </h2>
+
+      <p>
+        Modern analytical workloads increasingly require <strong>bulk semantic processing</strong>: reasoning across thousands or millions of structured and unstructured records (scientific papers, clinical reports, customer transcripts). Prior systems fall into two extremes: <em>AI UDFs</em> only expose low-level row-wise batched inference without multi-tuple reasoning (ranking, grouping, joining), whereas recent agentic systems (such as DocETL and UQE) apply best-effort heuristics with <strong>no formal specification of correctness and no accuracy guarantees</strong>.
+      </p>
+
+      <div class="card-def">
+        <div class="header">
+          <i class="bi bi-layers-fill"></i> Model-Data Independence &amp; Langex Signatures
+        </div>
+        <div class="content">
+          <p>
+            Extending Codd's relational data independence, <strong>model-data independence</strong> separates declarative application logic from the underlying AI execution plan that orchestrates individual model invocations over data. Each semantic operator is parameterized by a <strong>natural language expression (langex)</strong> \(l\) over one or more table attributes, evaluated with respect to an oracle <strong>world model</strong> \(M\) (in practice, the strongest LLM available, such as Llama-3-70B).
+          </p>
+        </div>
+      </div>
+
+      <p>
+        Because natural language specifications can be implemented by many different prompting patterns—each with distinct quality and cost trade-offs—LOTUS defines the ground-truth behavior of every semantic operator via a tractable, high-quality <strong>Reference Algorithm</strong> composed of model calls \(M(X, l)\) over subsets \(X \subseteq T\).
+      </p>
+
+      <div class="card-formula">
+        <div class="header">
+          <i class="bi bi-check2-circle"></i> Definition of a Correct Semantic Optimization
+        </div>
+        <div class="content">
+          <p>
+            Given a semantic operator and its Reference Algorithm under oracle \(M\), an optimization is <strong>correct</strong> if it reduces execution cost (LLM calls / latency) while either being <strong>lossless</strong> or providing a statistical guarantee that a user-specified accuracy target \(\gamma \in [0, 1]\) is met with probability at least \(1 - \delta\):
+          </p>
+          <p>$$\mathbb{P}\!\left[\,\text{Accuracy}(\text{Optimized}, \text{Reference}) \ge \gamma\,\right] \ge 1 - \delta$$</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 2 — CORE SEMANTIC OPERATORS OVERVIEW (Sec. 2.4)
+         ================================================================= -->
+    <section class="section-block" id="section-2">
+      <h2>
+        <span class="dot"></span>
+        Core Semantic Operators Overview
+        <span class="sub-tag">Section 2.4</span>
+      </h2>
+
+      <p>
+        Section 2.4 establishes the core relational-inspired semantic operators and carefully selects a <strong>Reference Algorithm</strong> for each based on AI literature and empirical failure analysis—specifically avoiding <strong>long-context degradation</strong> ("Lost in the Middle"), where stuffing many tuples into a single LLM prompt harms reasoning accuracy.
+      </p>
+
+      <div tabindex="0" role="region" aria-labelledby="tbl-ops-caption" class="table-wrapper">
+        <table class="academic-table tbl-core-ops">
+          <caption id="tbl-ops-caption">Table 1 (Patel et al., PVLDB '25) — Summary of Core Semantic Operators over relation \(T\) with langex \(l\) and oracle \(M\).</caption>
+          <thead>
+            <tr>
+              <th scope="col">Operator</th>
+              <th scope="col">Description</th>
+              <th scope="col">Formal Definition</th>
+              <th scope="col">Reference Algorithm &amp; Complexity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">sem_filter(l: X -&gt; Bool)</th>
+              <td>Keeps tuples passing natural-language predicate \(l\).</td>
+              <td>\(\{t_i \mid t_i \in T \land l_M(t_i) = 1\}\)</td>
+              <td>Batched independent row-wise calls \(M(t_i, l) \to \text{Bool}\). Avoids long-context issues; \(O(|T|)\) calls.</td>
+            </tr>
+            <tr>
+              <th scope="row">sem_join(T2, l: (X,Y) -&gt; Bool)</th>
+              <td>Keeps all tuple pairs across \(T_1, T_2\) satisfying \(l\).</td>
+              <td>\(\{(t_i, t_j) \mid l_M(t_i, t_j)=1,\, t_i \in T_1, t_j \in T_2\}\)</td>
+              <td>Nested-loop join evaluating \(M(\{t_i, t_j\}, l)\) per pair; quadratic \(O(|T_1| \cdot |T_2|)\) calls.</td>
+            </tr>
+            <tr>
+              <th scope="row">sem_agg(l: T[X] -&gt; Y)</th>
+              <td>Many-to-one reduction via commutative, associative aggregator \(l\).</td>
+              <td>\(l_M(t_1, \dots, t_n)\;\forall t_1\dots t_n \in T\)</td>
+              <td><strong>Hierarchical reduce</strong> tree: \(acc_{i,r} \leftarrow M(\{acc_{ni,r-1},\dots,acc_{ni+n,r-1}\}, l)\). Higher quality &amp; parallelism than linear fold.</td>
+            </tr>
+            <tr>
+              <th scope="row">sem_topk(l: T[X] -&gt; Seq[X], k)</th>
+              <td>Returns ordered list of the \(k\) best tuples under ranking criteria \(l\).</td>
+              <td>\(\langle t_1,\dots,t_k \rangle\) s.t. \(i &lt; j \implies l_M(t_i, t_j) = \langle t_i, t_j \rangle\)</td>
+              <td><strong>Quick-select top-k</strong> using batched <strong>pairwise</strong> LLM comparisons \(M(\{t_i, t_j\}, l)\).</td>
+            </tr>
+            <tr>
+              <th scope="row">sem_group_by(l: X -&gt; Y, C)</th>
+              <td>Groups tuples into \(C\) semantic categories discovered via \(l\).</td>
+              <td>\(\arg\max_{\{\mu_1\dots\mu_C\}} \sum_{t_i \in T} \max_{j \in 1\dots C} l_M(t_i, \mu_j)\)</td>
+              <td>2-stage: LLM map + embedding k-means + <code>sem_agg</code> to discover \(\mu_1\dots\mu_C\), then point-wise \(M(t_i, (l, \mu_1\dots\mu_C))\); \(O(|T|)\) calls.</td>
+            </tr>
+            <tr>
+              <th scope="row">sem_map(l: X -&gt; Y)</th>
+              <td>Projects each tuple to a synthesized text output via \(l\).</td>
+              <td>\(\{l_M(t_i) \mid t_i \in T\}\)</td>
+              <td>Batched row-wise calls \(M(t_i, l)\); \(O(|T|)\) calls.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-tip">
+        <div class="header">
+          <i class="bi bi-diagram-3-fill"></i> Design Note on Semantic Aggregation (Hierarchical Reduce vs. Linear Fold)
+        </div>
+        <div class="content">
+          <p>
+            Prior work studies two summarization patterns: a sequential <em>linear fold</em> \(acc_i \leftarrow M(\{acc_{i-1}, t_i\}, l)\) versus a <em>hierarchical tree reduce</em>. LOTUS adopts <strong>hierarchical reduce</strong> as its default Reference Algorithm because it preserves higher synthesis quality across long corpora and unlocks parallelism within each tree level \(r\). While the langex itself assumes logical commutativity, associativity, and infinite context, LOTUS also exposes an optional <code>partitioner</code> function when prompt input ordering impacts task quality.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 3 — SEMANTIC TOP-K REFERENCE ALGORITHM (Sec. 2.4)
+         ================================================================= -->
+    <section class="section-block" id="section-3">
+      <h2>
+        <span class="dot"></span>
+        Semantic Top-k: Reference Algorithm Design
+        <span class="sub-tag">Section 2.4</span>
+      </h2>
+
+      <p>
+        Given a general natural-language ranking criterion \(l\) (for example, <em>"The paper has the funniest {title}"</em> or ranking scientific abstracts by reported benchmark accuracy), <code>sem_topk</code> imposes an ordering over \(T\) and returns the ordered sequence \(\langle t_1, \dots, t_k \rangle\) such that \(\forall (t_i, t_j),\, i &lt; j \implies l_M(t_i, t_j) = \langle t_i, t_j \rangle\). In practice, this formulation also extends gracefully to partial orderings and noisy LLM comparisons.
+      </p>
+
+      <p>
+        Constructing a reliable Reference Algorithm for <code>sem_topk</code> requires resolving <strong>two orthogonal algorithmic design decisions</strong>:
+      </p>
+
+      <h3>1. How to Compare Tuples with an LLM: Why Pairwise Wins</h3>
+      <ul>
+        <li><strong>Point-wise Ranking (Rejected):</strong> Prompts the LLM on each tuple \(t_i\) in isolation to emit a numerical score. Suffers severely from poor probability/score calibration across independent calls (achieving only <code>0.091</code> nDCG@10 on HellaSwag-bench).</li>
+        <li><strong>List-wise Ranking (Rejected):</strong> Stuffs a sliding window of many tuples into a single prompt and asks the LLM to output a sorted permutation. Degrades sharply on long contexts and exhibits strong positional bias (DocETL list-wise achieves only <code>0.246</code> nDCG@10 and frequently fails).</li>
+        <li><strong>Pairwise Prompting (Selected by LOTUS):</strong> Feeds exactly two tuples \(M(\{t_i, t_j\}, l)\) per invocation and outputs a binary preference label. Pairwise comparisons are simple, well-calibrated, robust to input ordering, and achieve state-of-the-art quality (<code>0.919</code> nDCG@10).</li>
+      </ul>
+
+      <h3>2. How to Aggregate Pairwise Comparisons: Why Quick-Select Beats Heap &amp; Quadratic</h3>
+      <p>
+        Once pairwise comparisons \(M(\{t_i, t_j\}, l)\) are chosen, LOTUS evaluates three classical sorting/selection backbones—<em>Quadratic Sorting</em>, <em>Heap-based Top-k</em>, and <em>Quick-select Top-k</em> (Hoare's selection algorithm):
+      </p>
+
+      <div class="card-warning">
+        <div class="header">
+          <i class="bi bi-cpu-fill"></i> Crucial Systems Insight: Fewer LLM Calls Does Not Always Mean Lower Latency!
+        </div>
+        <div class="content">
+          <p>
+            While Quadratic sorting is prohibitively expensive (\(20\text{–}82\times\) more LLM calls and \(&gt;10\times\) slower), comparing <strong>Heap Top-k</strong> vs. <strong>Quick-select Top-k</strong> reveals a key GPU-serving trade-off: Heap Top-k sometimes issues slightly fewer total LLM calls (e.g., <code>241.5</code> vs. <code>448.1</code> on HellaSwag-bench), yet <strong>Quick-select runs 16–32% faster in wall-clock execution time</strong>!
+          </p>
+          <p>
+            <strong>Why?</strong> Heap insertions require <em>sequential</em> root-to-leaf LLM calls along each heap update path, starving GPU batching. Conversely, each round of <strong>Quick-select</strong> selects a pivot \(p\) and compares <em>all remaining tuples against \(p\) independently in a single parallel batch</em> on vLLM before recursing!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 4 — SEMANTIC GROUP-BY REFERENCE ALGORITHM (Sec. 2.4)
+         ================================================================= -->
+    <section class="section-block" id="section-4">
+      <h2>
+        <span class="dot"></span>
+        Semantic Group-by: Reference Algorithm Design
+        <span class="sub-tag">Section 2.4</span>
+      </h2>
+
+      <p>
+        <code>sem_group_by</code> takes a langex \(l\) specifying a semantic projection from a tuple to an unknown group concept (e.g., <em>"What is the main research topic of the paper {abstract}"</em>) together with a target group count \(C\) controlling taxonomy granularity. Unlike relational <code>GROUP BY</code> over exact discrete keys, semantic group-by must simultaneously <strong>discover \(C\) representative natural-language group labels</strong> and <strong>assign every tuple</strong> to its best-matching label.
+      </p>
+
+      <div class="card-formula">
+        <div class="header">
+          <i class="bi bi-bullseye"></i> Semantic Group-by Optimization Objective
+        </div>
+        <div class="content">
+          <p>
+            Let \(V^N\) denote candidate group labels composed of tokens in vocabulary \(V\), and let \(l_M(t_i, \mu_j) \in \mathbb{R}\) denote the natural-language similarity induced by oracle \(M\) between tuple \(t_i\) and group center \(\mu_j\). The operator poses an unsupervised clustering problem (NP-hard in general):
+          </p>
+          <p>$$\arg\max_{\{\mu_1, \dots, \mu_C\},\; \mu_i \in V^N} \; \sum_{t_i \in T} \; \max_{j \in \{1,\dots,C\}} l_M(t_i, \mu_j)$$</p>
+        </div>
+      </div>
+
+      <p>
+        To make this NP-hard objective tractable while preserving \(O(|T|)\) linear LLM call complexity and avoiding multi-document context overflow, LOTUS defines a <strong>two-stage Reference Algorithm</strong>:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Stage 1 — Tractable LLM + Vector Clustering to Discover Centers \(\mu_1, \dots, \mu_C\):</strong>
+          <ul>
+            <li><em>Semantic Projection:</em> Invoke \(M(t_i, l)\) row-wise across \(t_i \in T\) to predict a fine-grained candidate label \(t'_i\) for each record.</li>
+            <li><em>Vector k-means:</em> Embed all candidate labels \(\{t'_i\}\) into a metric vector space and run fast <strong>k-means clustering</strong> to partition them into \(C\) clusters.</li>
+            <li><em>Center Synthesis:</em> For each cluster \(j \in \{1,\dots,C\}\), sample the top-\(k\) candidate labels closest to the cluster centroid and run a <strong>semantic aggregation</strong> (<code>sem_agg</code>) to synthesize a clean, human-readable group title \(\mu_j\).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Stage 2 — Point-wise Oracle Classification:</strong>
+          Given the \(C\) discovered labels \((\mu_1, \dots, \mu_C)\), invoke the oracle LLM independently on every tuple \(M(t_i, (l, \mu_1, \dots, \mu_C))\) to assign its final group label without suffering long-context degradation.
+        </li>
+      </ol>
+    </section>
+
+    <!-- =================================================================
+         SECTION 5 — OPTIMIZING SEMANTIC GROUP-BY (Sec. 3.3)
+         ================================================================= -->
+    <section class="section-block" id="section-5">
+      <h2>
+        <span class="dot"></span>
+        Optimizing Semantic Group-by
+        <span class="sub-tag">Section 3.3</span>
+      </h2>
+
+      <p>
+        In the Reference Algorithm for <code>sem_group_by</code>, Stage 1 label discovery is already fast (e.g., <code>44.03s</code> on 647 ArXiv papers), whereas Stage 2 incurs \(|T|\) expensive multi-choice LLM classification calls with a large oracle model (such as Llama-3-70B). Section 3.3 introduces a <strong>statistically guaranteed proxy cascade</strong> that accelerates Stage 2 while ensuring classification accuracy \(\ge \gamma\) with probability at least \(1 - \delta\).
+      </p>
+
+      <div class="card-def">
+        <div class="header">
+          <i class="bi bi-sliders"></i> Zero-Overhead Embedding Proxy &amp; Learned Threshold \(\tau\)
+        </div>
+        <div class="content">
+          <p>
+            LOTUS keeps Stage 1 unchanged to obtain \(\mu_1, \dots, \mu_C\), and reuses the <strong>embeddings already constructed during Stage 1 clustering</strong> to define a cheap similarity proxy score between each tuple's candidate label \(t'_i\) and each discovered center \(\mu_j\):
+          </p>
+          <p>$$A(t_i, \mu_j) = \text{sim}(t'_i, \mu_j)$$</p>
+          <p>
+            Using a small <strong>uniform random sample</strong> \(S \subseteq T\) labeled by the oracle \(M\), LOTUS runs the statistical threshold estimation procedure (<code>PT_threshold_estimation</code> from Algorithm 1, applying Central Limit Theorem confidence bounds) to learn a cutoff \(\tau\):
+          </p>
+          <ul>
+            <li><strong>Fast Proxy Path (\(A(t_i, \mu_j) &gt; \tau\)):</strong> Directly assign center \(\mu_j\) as the tuple's group label with <strong>zero oracle LLM calls</strong>.</li>
+            <li><strong>Oracle Fallback Path (\(\max_j A(t_i, \mu_j) \le \tau\)):</strong> Defer ambiguous boundary tuples to the expensive oracle classification call \(M(t_i, (l, \mu_1, \dots, \mu_C))\).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-tip">
+        <div class="header">
+          <i class="bi bi-question-circle-fill"></i> Why Uniform Sampling Instead of Importance Sampling?
+        </div>
+        <div class="content">
+          <p>
+            Notice a key statistical distinction highlighted in Section 3.3: while <code>sem_filter</code> and <code>sem_join</code> use <em>importance sampling</em> weighted by \(\sqrt{A(t)}\) (with defensive uniform mixing) because positive matches may belong to a <strong>single rare class</strong>, <code>sem_group_by</code> deliberately uses <strong>uniform sampling</strong>! Because every tuple in \(T\) receives one of \(C\) group labels and our metric is overall multi-class classification accuracy across all \(C\) groups, a uniform sample naturally captures representative class proportions across the whole dataset.
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATION 2: GROUP-BY CASCADE -->
+      <div class="sim-container">
+        <div class="sim-header">// INTERACTIVE SIMULATION 1: SEMANTIC GROUP-BY 2-STAGE CLUSTERING &amp; THRESHOLD CASCADE (SEC. 2.4 &amp; 3.3)</div>
+        <div id="sim-groupby-cascade" class="sim-canvas"></div>
+        <div class="sim-controls">
+          <button type="button" id="btn-gb-prev" class="btn-secondary" onclick="LOTUS_SIMS.groupby.prev()">
+            <i class="bi bi-arrow-left"></i> Prev
+          </button>
+          <span class="sim-step-badge">Slide 1 / 5</span>
+          <button type="button" id="btn-gb-next" class="btn-primary" onclick="LOTUS_SIMS.groupby.next()">
+            Next <i class="bi bi-arrow-right"></i>
+          </button>
+          <button type="button" id="btn-gb-reset" class="btn-secondary" onclick="LOTUS_SIMS.groupby.reset()">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 6 — OPTIMIZING SEMANTIC TOP-K (Sec. 3.4)
+         ================================================================= -->
+    <section class="section-block" id="section-6">
+      <h2>
+        <span class="dot"></span>
+        Optimizing Semantic Top-k
+        <span class="sub-tag">Section 3.4</span>
+      </h2>
+
+      <p>
+        Unlike filters, joins, and group-by—which trade a bounded statistical tolerance \((\gamma, \delta)\) for dramatic cost savings—Section 3.4 introduces a <strong>strictly lossless optimization</strong> for <code>sem_topk</code> that accelerates Quick-select pivot selection while incurring <strong>zero accuracy loss</strong>.
+      </p>
+
+      <div class="card-def">
+        <div class="header">
+          <i class="bi bi-sort-numeric-down"></i> Embedding-Guided \((k + \epsilon)\) First-Pivot Selection
+        </div>
+        <div class="content">
+          <p>
+            In many analytical queries, there is positive correlation between the ranking induced by the user's natural-language criterion \(l\) and vector embedding similarity to the query. Instead of picking the initial Quick-select pivot uniformly at random:
+          </p>
+          <ol>
+            <li>Sort all tuples in \(T\) by their embedding distance to the user's query (fast vector arithmetic, <strong>0 LLM calls</strong>).</li>
+            <li>Select the <strong>\((k + \epsilon)\)-th item</strong> in this similarity-sorted order as the <strong>first pivot</strong>.</li>
+            <li>Proceed with exact pairwise oracle comparisons \(M(\{t_i, p\}, l)\) in Quick-select.</li>
+          </ol>
+        </div>
+      </div>
+
+      <p>
+        When embedding similarity correlates with \(l\), the \((k + \epsilon)\)-th item lies just past the true Top-\(k\) boundary: a single batched round of pairwise LLM comparisons immediately prunes almost all \(N - (k + \epsilon)\) lower-ranked tuples, shrinking subsequent Quick-select partitions and reducing total latency (e.g., <strong>10% latency reduction</strong> on SciFact in Table 7).
+      </p>
+
+      <div class="card-warning">
+        <div class="header">
+          <i class="bi bi-shield-exclamation"></i> Robustness Under Uncorrelated &amp; Adversarial Queries
+        </div>
+        <div class="content">
+          <ul>
+            <li><strong>Zero Correlation:</strong> If the langex ranking (e.g., <em>"funniest paper title"</em>) has no correlation with embedding similarity, choosing the \((k + \epsilon)\)-th embedding item is statistically equivalent to <strong>random pivot selection</strong>—incurring no penalty.</li>
+            <li><strong>Worst-Case Adversarial Pivot:</strong> Even if embeddings are adversarially anti-correlated (picking an extreme item), Quick-select incurs <strong>at most one extra pivot round</strong>. Execution time increases slightly, but <strong>result quality never degrades</strong> because every ranking decision still uses the oracle LLM \(M\)!</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATION 1: TOP-K PIVOT -->
+      <div class="sim-container">
+        <div class="sim-header">// INTERACTIVE SIMULATION 2: QUICK-SELECT RANDOM PIVOT VS. LOTUS (k + eps) EMBEDDING PIVOT (SEC. 2.4 &amp; 3.4)</div>
+        <div id="sim-topk-pivot" class="sim-canvas"></div>
+        <div class="sim-controls">
+          <button type="button" id="btn-tk-prev" class="btn-secondary" onclick="LOTUS_SIMS.topk.prev()">
+            <i class="bi bi-arrow-left"></i> Prev
+          </button>
+          <span class="sim-step-badge">Slide 1 / 4</span>
+          <button type="button" id="btn-tk-next" class="btn-primary" onclick="LOTUS_SIMS.topk.next()">
+            Next <i class="bi bi-arrow-right"></i>
+          </button>
+          <button type="button" id="btn-tk-reset" class="btn-secondary" onclick="LOTUS_SIMS.topk.reset()">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATION 3: EMPIRICAL TRADEOFF & SCALING -->
+      <div class="sim-container">
+        <div class="sim-header">// INTERACTIVE SIMULATION 3: TOP-K BATCHING EFFICIENCY (TABLE 7) &amp; GROUP-BY PARETO FRONTIER (FIG. 6)</div>
+        <div id="sim-lotus-tradeoff" class="sim-canvas"></div>
+        <div class="sim-controls">
+          <button type="button" id="btn-tr-prev" class="btn-secondary" onclick="LOTUS_SIMS.tradeoff.prev()">
+            <i class="bi bi-arrow-left"></i> Prev
+          </button>
+          <span class="sim-step-badge">Slide 1 / 3</span>
+          <button type="button" id="btn-tr-next" class="btn-primary" onclick="LOTUS_SIMS.tradeoff.next()">
+            Next <i class="bi bi-arrow-right"></i>
+          </button>
+          <button type="button" id="btn-tr-reset" class="btn-secondary" onclick="LOTUS_SIMS.tradeoff.reset()">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset
+          </button>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="tbl-topk-caption" class="table-wrapper">
+        <table class="academic-table tbl-topk-bench">
+          <caption id="tbl-topk-caption">Table 7 (Patel et al., PVLDB '25) — Empirical comparison of Top-k Reference candidates and LOTUS Embedding-Pivot Optimization.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">SciFact nDCG@10</th>
+              <th scope="col">SciFact ET (s) / Calls</th>
+              <th scope="col">HellaSwag nDCG@10</th>
+              <th scope="col">HellaSwag ET (s) / Calls</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Quadratic Top-k</th>
+              <td>0.768</td>
+              <td>801.2 s / 4,950 calls</td>
+              <td>0.886</td>
+              <td>2,116.6 s / 19,900 calls</td>
+            </tr>
+            <tr>
+              <th scope="row">Heap Top-k</th>
+              <td>0.765</td>
+              <td>60.0 s / 192.6 calls</td>
+              <td>0.896</td>
+              <td>59.4 s / 241.5 calls</td>
+            </tr>
+            <tr>
+              <th scope="row">Quick-select Top-k (Ref)</th>
+              <td>0.771</td>
+              <td>40.5 s / 237.0 calls</td>
+              <td>0.893</td>
+              <td>49.4 s / 448.1 calls</td>
+            </tr>
+            <tr>
+              <th scope="row">LOTUS (Emb-Pivot Opt.)</th>
+              <td><strong>0.765</strong></td>
+              <td><strong>36.3 s (-10%) / 213.2 calls</strong></td>
+              <td><strong>0.919</strong></td>
+              <td><strong>57.0 s / 506.4 calls</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 7 — THE LOTUS SYSTEM, DATATYPES & API (Sec. 4)
+         ================================================================= -->
+    <section class="section-block" id="section-7">
+      <h2>
+        <span class="dot"></span>
+        The LOTUS System: Architecture, Datatypes &amp; API
+        <span class="sub-tag">Section 4</span>
+      </h2>
+
+      <p>
+        <strong>LOTUS</strong> (<em>LLMs Over Tables of Unstructured and Structured data</em>) implements the semantic operator model as an open-source extension of <strong>Pandas</strong> in Python. While a DataFrame API was chosen for seamless interoperability with Python AI ecosystems, semantic operators generalize directly to relational query languages such as SQL (and inspired experimental adoption in <strong>Google BigQuery DataFrames</strong>). Under the hood, LOTUS pairs <strong>vLLM</strong> for high-throughput batched LLM inference with <strong>FAISS</strong> for local on-disk vector similarity search.
+      </p>
+
+      <!-- ARCHITECTURAL MERMAID DIAGRAM (Projector Light Mode) -->
+      <div class="diagram-card">
+        <div class="mermaid-light">
+flowchart LR
+  subgraph API["1. Declarative Pandas-Like API"]
+    DF["DataFrame + Langex + Optional (gamma, delta)"]
+  end
+  subgraph OPT["2. LOTUS Semantic Optimizer"]
+    REF["Reference Plans (Pairwise Quick-Select, Hierarchical Reduce)"]
+    CAS["Statistical Cascades &amp; Sampling (Thresholds tau, Pivot k+eps)"]
+  end
+  subgraph ENG["3. Hybrid Execution &amp; Storage"]
+    VLLM["vLLM Engine (Batched Oracle &amp; Small Proxy LLMs)"]
+    FAISS["FAISS Semantic Indices (sem_index / load_sem_index on Disk)"]
+  end
+  DF --> OPT
+  REF --> VLLM
+  CAS --> VLLM
+  CAS --> FAISS
+  style DF :::purple
+  style REF :::blue
+  style CAS :::good
+  style VLLM :::yellow
+  style FAISS :::blue
+        </div>
+        <div class="diagram-caption">Figure A — End-to-end architecture of the LOTUS system (Section 4).</div>
+      </div>
+
+      <h3>4.1 Datatypes &amp; Semantic Indices</h3>
+      <p>
+        LOTUS tables seamlessly combine traditional <strong>structured columns</strong> (numbers, dates, categorical keys) with <strong>unstructured columns</strong> (free-form <strong>text</strong> or <strong>images</strong>), either of which can be referenced inside curly-brace <code>{attribute}</code> langex templates. To accelerate similarity-based operations and proxy cascades, LOTUS supports first-class <strong>semantic indices</strong> over unstructured columns:
+      </p>
+      <ul>
+        <li><code>sem_index(col, retriever)</code>: Computes dense semantic embeddings over every entity in column <code>col</code> offline using a configured retriever model (e.g., E5 or ColBERT) and persists the FAISS index to disk.</li>
+        <li><code>load_sem_index(col, index_dir)</code>: Reloads the persisted vector index into memory at query time with zero re-embedding overhead.</li>
+      </ul>
+
+      <h3>4.2 Semantic Operators &amp; Specialized Variants in LOTUS</h3>
+      <p>
+        Beyond the six core operators of Section 2, LOTUS exposes specialized convenience and index-aware variants. Every optimizable operator accepts optional target accuracy (\(\gamma\)) and failure probability (\(\delta\)) arguments, allowing developers to benchmark the accuracy-latency-cost curve and pick the right operating point for their application:
+      </p>
+
+      <div class="op-pair-grid">
+        <div class="op-pair-card">
+          <h4><i class="bi bi-funnel-fill"></i> sem_filter &amp; sem_join vs. sem_sim_join</h4>
+          <p>
+            <code>sem_filter</code> and <code>sem_join</code> evaluate arbitrary natural-language predicates \(l\). <strong><code>sem_sim_join</code></strong> is a specialized join variant—analogous to a relational <em>equi-join</em>—where left and right join keys are matched purely by embedding similarity: it performs a left join returning the top-\(K\) most similar right rows per left row via FAISS.
+          </p>
+        </div>
+
+        <div class="op-pair-card">
+          <h4><i class="bi bi-trophy-fill"></i> sem_topk vs. sem_search (+ n_rerank)</h4>
+          <p>
+            <code>sem_topk</code> ranks tuples by arbitrary reasoning criteria \(l\) and supports an optional relational <code>group_by</code> equality column. <strong><code>sem_search</code></strong> retrieves the top-\(K\) tuples by vector similarity to a natural-language query and optionally re-ranks them via a cross-encoder into the top <code>n_rerank</code> results.
+          </p>
+        </div>
+
+        <div class="op-pair-card">
+          <h4><i class="bi bi-collection-fill"></i> sem_agg &amp; sem_group_by</h4>
+          <p>
+            <code>sem_agg</code> performs hierarchical natural-language reductions (e.g., multi-document digests) and accepts an optional <code>group_by</code> column. <strong><code>sem_group_by</code></strong> discovers \(C\) unsupervised topic labels by default, or performs supervised classification when the user explicitly supplies target group labels.
+          </p>
+        </div>
+
+        <div class="op-pair-card">
+          <h4><i class="bi bi-braces-asterisk"></i> sem_map vs. sem_extract</h4>
+          <p>
+            Both perform row-wise natural-language projections over a column. While <code>sem_map</code> synthesizes arbitrary free-form text, <strong><code>sem_extract</code></strong> projects each tuple to a list of exact <strong>verified substrings / quotes</strong> from the source text—ideal for entity extraction and hallucination-free provenance.
+          </p>
+        </div>
+      </div>
+
+      <!-- CODE BLOCK EXAMPLES (Figures 1, 2, 3 from the Paper) -->
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots">
+            <span class="dot-red"></span>
+            <span class="dot-yellow"></span>
+            <span class="dot-green-dot"></span>
+          </div>
+          <div class="code-filename">lotus_examples.py — Canonical Pipelines (Figures 1, 2 &amp; 3 of Paper)</div>
+        </div>
+        <div class="code-body">
+<pre><code><span class="cm"># 1. Composing Search, Semantic Filter &amp; Aggregation (Figure 1)</span>
+<span class="kw">def</span> <span class="fn">paper_digest</span>(research_interest: str, baseline: str):
+    <span class="kw">return</span> (
+        papers_df
+        .<span class="fn">sem_search</span>(<span class="str">"abstracts"</span>, research_interest, K=<span class="num">100</span>, n_rerank=<span class="num">25</span>)
+        .<span class="fn">sem_filter</span>(<span class="str">f"the paper {{abstracts}} claims to outperform {baseline}"</span>)
+        .<span class="fn">sem_agg</span>(<span class="str">f"Write a digest summarizing {{abstracts}} for {research_interest}"</span>)
+    )
+
+<span class="cm"># 2. Reasoning-Based Top-k, Unsupervised Group-by &amp; Semantic Join (Figure 2)</span>
+topk_res = papers_df.<span class="fn">sem_topk</span>(<span class="str">"The paper has the funniest {title}"</span>, K=<span class="num">5</span>)
+grouped_res = papers_df.<span class="fn">sem_group_by</span>(<span class="str">"What is the main research topic of {abstract}"</span>, C=<span class="num">10</span>)
+join_res = papers_df.<span class="fn">sem_join</span>(dataset_df, <span class="str">"The paper {abstract:left} uses {dataset_name:right}."</span>)
+
+<span class="cm"># 3. Index-Accelerated Similarity Join (Figure 3)</span>
+sim_joined = papers_df.<span class="fn">sem_sim_join</span>(papers_df, left_on=<span class="str">"abstract"</span>, right_on=<span class="str">"abstract"</span>, K=<span class="num">10</span>)</code></pre>
+        </div>
+      </div>
+
+      <div class="back-btn-wrap">
+        <a href="07-pkd-tree.html" class="btn btn-ghost"><i class="bi bi-arrow-left"></i> Previous: Pkd-tree</a>
+        <a href="../index.html" class="btn btn-theme"><i class="bi bi-arrow-up"></i> Back to ADS Index</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../../shared/katchkit.js"></script>
+  <script src="../../shared/lotus-sims.js"></script>
+</body>
+
+</html>
