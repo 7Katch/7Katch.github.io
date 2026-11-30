@@ -67,147 +67,17 @@
     </section>
 
     <!-- Showcase Carosello Animato (Slide + Fade-in / Fade-out) -->
-    <section class="showcase-wrap hm-enter-2" aria-label="Laboratori interattivi in evidenza">
-      <div class="showcase-stage">
-
-        <!-- Slide 1: LOTUS Semantic Operators -->
-        <article class="showcase-slide theme-lotus is-active">
-          <div>
-            <span class="showcase-badge"><i class="bi bi-stars" aria-hidden="true"></i> ADS · PVLDB 2025</span>
-            <h2 class="showcase-title">Semantic Operators &amp; LOTUS System</h2>
-            <p class="showcase-desc">
-              Query dichiarative in linguaggio naturale su tabelle strutturate e testo libero con garanzie statistiche di accuratezza, Quick-select Top-k e cascate proxy su vLLM e FAISS.
-            </p>
-            <a href="ADS/argomenti/semantic-operators.html" class="showcase-cta">
-              <span>Apri le simulazioni LOTUS</span>
-              <i class="bi bi-arrow-right" aria-hidden="true"></i>
-            </a>
-          </div>
-
-          <div class="showcase-graphic" aria-hidden="true">
-            <div class="sg-row">
-              <span>papers_df.sem_topk(K=3)</span>
-              <span class="sg-tag violet">Pivot (k+e)</span>
-            </div>
-            <div class="sg-row">
-              <span>papers_df.sem_group_by(C=5)</span>
-              <span class="sg-tag cyan">sim &gt; tau</span>
-            </div>
-            <div class="sg-row">
-              <span>Guarantee P[Acc &gt;= gamma]</span>
-              <span class="sg-tag emerald">1 - delta</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slide 2: kd-tree & Parallel Pkd-tree -->
-        <article class="showcase-slide theme-kdtree">
-          <div>
-            <span class="showcase-badge"><i class="bi bi-bounding-box-circles" aria-hidden="true"></i> ADS · SIGMOD 2025</span>
-            <h2 class="showcase-title">Indici Spaziali: kd-tree &amp; Parallel Pkd-tree</h2>
-            <p class="showcase-desc">
-              Dalla partizione cartesiana 2D con pruning Nearest Neighbor fino agli aggiornamenti batch paralleli con analisi work-span e complessità nel modello Ideal-Cache.
-            </p>
-            <a href="ADS/argomenti/06-kdtree-intro.html" class="showcase-cta">
-              <span>Esplora kd-tree 2D</span>
-              <i class="bi bi-arrow-right" aria-hidden="true"></i>
-            </a>
-          </div>
-
-          <div class="showcase-graphic" aria-hidden="true">
-            <div class="sg-row">
-              <span>Split alternati X / Y</span>
-              <span class="sg-tag cyan">O(log n)</span>
-            </div>
-            <div class="sg-row">
-              <span>Range Query 2D</span>
-              <span class="sg-tag emerald">O(sqrt(n))</span>
-            </div>
-            <div class="sg-row">
-              <span>Batch Update Pkd-tree</span>
-              <span class="sg-tag violet">alpha-balance</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slide 3: Sistemi Operativi & CPU Scheduling -->
-        <article class="showcase-slide theme-kernel">
-          <div>
-            <span class="showcase-badge"><i class="bi bi-cpu-fill" aria-hidden="true"></i> Sistemi Operativi</span>
-            <h2 class="showcase-title">CPU Scheduling, Deadlock e Memoria Virtuale</h2>
-            <p class="showcase-desc">
-              Simulazioni animate con P5.js e GSAP su code di scheduling con prelazione, Algoritmo del Banchiere, traduzione degli indirizzi tramite TLB e sostituzione pagine.
-            </p>
-            <a href="SO/argomenti/04-cpu-scheduling.html" class="showcase-cta">
-              <span>Vai a CPU Scheduling</span>
-              <i class="bi bi-arrow-right" aria-hidden="true"></i>
-            </a>
-          </div>
-
-          <div class="showcase-graphic" aria-hidden="true">
-            <div class="sg-row">
-              <span>P1 · Round Robin (q = 4ms)</span>
-              <span class="sg-tag amber">RUNNING</span>
-            </div>
-            <div class="sg-row">
-              <span>P2 · Shortest Remaining Time</span>
-              <span class="sg-tag cyan">READY</span>
-            </div>
-            <div class="sg-row">
-              <span>Page Table + TLB Hit</span>
-              <span class="sg-tag coral">Belady Plot</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slide 4: Teoria dei Circuiti -->
-        <article class="showcase-slide theme-circuits">
-          <div>
-            <span class="showcase-badge"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Teoria dei Circuiti</span>
-            <h2 class="showcase-title">Reti Lineari, Transitori RC/RL e Fasori</h2>
-            <p class="showcase-desc">
-              Percorso completo in 10 capitoli dalle leggi di Kirchhoff su grafi ai circuiti equivalenti di Thévenin e Norton, fino all'analisi energetica in regime sinusoidale.
-            </p>
-            <a href="TDC/argomenti/10-regime-sinusoidale.html" class="showcase-cta">
-              <span>Apri Regime Sinusoidale</span>
-              <i class="bi bi-arrow-right" aria-hidden="true"></i>
-            </a>
-          </div>
-
-          <div class="showcase-graphic" aria-hidden="true">
-            <div class="sg-row">
-              <span>Equivalente di Thévenin</span>
-              <span class="sg-tag blue">V_th, R_eq</span>
-            </div>
-            <div class="sg-row">
-              <span>Transitorio del I ordine</span>
-              <span class="sg-tag amber">e^(-t / tau)</span>
-            </div>
-            <div class="sg-row">
-              <span>Teorema di Boucherot</span>
-              <span class="sg-tag violet">P + jQ</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
+    <!-- Showcase Carosello Animato (caricato dinamicamente da shared/showcase-events.json) -->
+    <section
+      class="showcase-wrap hm-enter-2"
+      id="showcase-wrap"
+      data-events-src="shared/showcase-events.json"
+      aria-label="Ultimi 4 eventi e laboratori recenti">
+      <div class="showcase-stage" id="showcase-stage"></div>
 
       <!-- Controlli Slide Showcase -->
       <div class="showcase-bar">
-        <div class="showcase-tabs" role="tablist" aria-label="Seleziona slide laboratorio">
-          <button type="button" class="showcase-tab" role="tab" aria-selected="true">
-            <span class="tab-dot violet"></span>01 LOTUS
-          </button>
-          <button type="button" class="showcase-tab" role="tab" aria-selected="false">
-            <span class="tab-dot cyan"></span>02 kd-tree
-          </button>
-          <button type="button" class="showcase-tab" role="tab" aria-selected="false">
-            <span class="tab-dot amber"></span>03 Kernel SO
-          </button>
-          <button type="button" class="showcase-tab" role="tab" aria-selected="false">
-            <span class="tab-dot blue"></span>04 Circuiti
-          </button>
-        </div>
+        <div class="showcase-tabs" id="showcase-tabs" role="tablist" aria-label="Seleziona evento recente"></div>
 
         <div class="showcase-controls">
           <button type="button" class="showcase-ctrl-btn" id="sc-prev" aria-label="Slide precedente">

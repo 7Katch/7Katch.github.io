@@ -1,0 +1,74 @@
+[
+  {
+    "id": "lotus-2025",
+    "tabLabel": "01 LOTUS",
+    "theme": "theme-lotus",
+    "dotColor": "violet",
+    "badgeIcon": "bi-stars",
+    "badge": "ADS · PVLDB 2025",
+    "date": "2026-11-27",
+    "title": "Semantic Operators & LOTUS System",
+    "desc": "Query dichiarative in linguaggio naturale su tabelle strutturate e testo libero con garanzie statistiche di accuratezza, Quick-select Top-k e cascate proxy su vLLM e FAISS.",
+    "ctaText": "Apri le simulazioni LOTUS",
+    "href": "ADS/argomenti/semantic-operators.html",
+    "metrics": [
+      { "label": "papers_df.sem_topk(K=3)", "tag": "Pivot (k+e)", "color": "violet" },
+      { "label": "papers_df.sem_group_by(C=5)", "tag": "sim > tau", "color": "cyan" },
+      { "label": "Guarantee P[Acc >= gamma]", "tag": "1 - delta", "color": "emerald" }
+    ]
+  },
+  {
+    "id": "kdtree-pkd",
+    "tabLabel": "02 kd-tree",
+    "theme": "theme-kdtree",
+    "dotColor": "cyan",
+    "badgeIcon": "bi-bounding-box-circles",
+    "badge": "ADS · SIGMOD 2025",
+    "date": "2026-10-18",
+    "title": "Indici Spaziali: kd-tree & Parallel Pkd-tree",
+    "desc": "Dalla partizione cartesiana 2D con pruning Nearest Neighbor fino agli aggiornamenti batch paralleli con analisi work-span e complessità nel modello Ideal-Cache.",
+    "ctaText": "Esplora kd-tree 2D",
+    "href": "ADS/argomenti/06-kdtree-intro.html",
+    "metrics": [
+      { "label": "Split alternati X / Y", "tag": "O(log n)", "color": "cyan" },
+      { "label": "Range Query 2D", "tag": "O(sqrt(n))", "color": "emerald" },
+      { "label": "Batch Update Pkd-tree", "tag": "alpha-balance", "color": "violet" }
+    ]
+  },
+  {
+    "id": "so-kernel",
+    "tabLabel": "03 Kernel SO",
+    "theme": "theme-kernel",
+    "dotColor": "amber",
+    "badgeIcon": "bi-cpu-fill",
+    "badge": "Sistemi Operativi",
+    "date": "2026-07-19",
+    "title": "CPU Scheduling, Deadlock e Memoria Virtuale",
+    "desc": "Simulazioni animate con P5.js e GSAP su code di scheduling con prelazione, Algoritmo del Banchiere, traduzione degli indirizzi tramite TLB e sostituzione pagine.",
+    "ctaText": "Vai a CPU Scheduling",
+    "href": "SO/argomenti/04-cpu-scheduling.html",
+    "metrics": [
+      { "label": "P1 · Round Robin (q = 4ms)", "tag": "RUNNING", "color": "amber" },
+      { "label": "P2 · Shortest Remaining Time", "tag": "READY", "color": "cyan" },
+      { "label": "Page Table + TLB Hit", "tag": "Belady Plot", "color": "coral" }
+    ]
+  },
+  {
+    "id": "tdc-circuits",
+    "tabLabel": "04 Circuiti",
+    "theme": "theme-circuits",
+    "dotColor": "blue",
+    "badgeIcon": "bi-lightning-charge-fill",
+    "badge": "Teoria dei Circuiti",
+    "date": "2026-07-19",
+    "title": "Reti Lineari, Transitori RC/RL e Fasori",
+    "desc": "Percorso completo in 10 capitoli dalle leggi di Kirchhoff su grafi ai circuiti equivalenti di Thévenin e Norton, fino all'analisi energetica in regime sinusoidale.",
+    "ctaText": "Apri Regime Sinusoidale",
+    "href": "TDC/argomenti/10-regime-sinusoidale.html",
+    "metrics": [
+      { "label": "Equivalente di Thévenin", "tag": "V_th, R_eq", "color": "blue" },
+      { "label": "Transitorio del I ordine", "tag": "e^(-t / tau)", "color": "amber" },
+      { "label": "Teorema di Boucherot", "tag": "P + jQ", "color": "violet" }
+    ]
+  }
+]

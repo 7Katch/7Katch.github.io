@@ -4,115 +4,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("home-color-scheme") ?? "dark";
+    } catch (_) {}
+  </script>
   <title>Advanced Database Systems — ADS</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../shared/katchkit.css">
-  <!-- Dati ed engine dinamico -->
+  <meta name="description"
+    content="Indice del corso Advanced Database Systems (ADS): modelli dati, SQL, indici spaziali kd-tree e Parallel Pkd-tree (SIGMOD '25), e operatori semantici LLM in LOTUS (PVLDB '25).">
+  <link rel="stylesheet" href="../shared/home.css">
   <script src="ads-data.js"></script>
   <script>window.PAGE_DATA = ADS_DATA;</script>
 </head>
 
-<body class="dot-grid">
+<body class="home-body">
+  <div class="home-aurora" aria-hidden="true"></div>
+  <div class="home-dots" aria-hidden="true"></div>
 
-  <nav>
-    <div class="nav-left">
-      <a href="#" class="nav-logo">// ADS · Advanced Database Systems</a>
-    </div>
-    <div class="nav-right">
-      <a href="../index.html" class="nav-back"><i class="bi bi-house"></i> Home</a>
-    </div>
-  </nav>
+  <!-- Barra superiore compatta -->
+  <header class="home-topbar">
+    <div class="home-topbar-inner">
+      <a href="../index.html" class="home-brand">
+        <span class="home-brand-mark">7K</span>
+        <span>ADS · Advanced Database Systems</span>
+      </a>
 
-  <!-- HERO -->
-  <div class="kk-hero">
-    <div class="kk-hero-glow"></div>
-
-    <span class="kk-hero-eyebrow">
-      Advanced Database Systems
-    </span>
-
-    <h1 class="kk-hero-title">Database<br>Systems</h1>
-
-    <p class="kk-hero-sub">
-      Dai concetti architetturali e modelli E-R fino al linguaggio SQL e ottimizzazioni. La base per la gestione dei dati.
-    </p>
-
-    <!-- Stats bar (dynamically populated) -->
-    <div class="stats-bar"
-      style="width:100%;max-width:700px;border-radius:14px;border:1px solid var(--border);overflow:hidden;margin-top:1rem;">
-      <div class="stat-item">
-        <div id="stat-macro" class="stat-number" style="color:var(--accent-soft)">--</div>
-        <div class="stat-label">Macro argomenti</div>
-      </div>
-      <div class="stat-item">
-        <div id="stat-micro" class="stat-number" style="color:var(--teal)">--</div>
-        <div class="stat-label">Sotto-argomenti</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number" style="color:var(--green)"><i class="bi bi-server"></i></div>
-        <div class="stat-label">Basi di Dati</div>
+      <div class="home-topbar-right">
+        <span class="home-stat-summary" id="course-stat-summary">9 moduli</span>
+        <a href="../index.html" class="home-theme-btn">
+          <i class="bi bi-house" aria-hidden="true"></i> <span>Home</span>
+        </a>
+        <button type="button" class="home-theme-btn" id="home-theme-toggle" aria-label="Cambia tema colore">
+          <i class="bi bi-sun-fill" aria-hidden="true"></i> <span>Chiaro</span>
+        </button>
       </div>
     </div>
+  </header>
 
-    <div class="scroll-hint">
-      <div class="scroll-hint-line"></div>
-      scroll
-    </div>
-  </div>
+  <main class="home-main">
 
-  <hr class="divider">
-
-  <!-- INTRO -->
-  <div class="intro-section">
-    <div class="breadcrumb">
-      <a href="https://7Katch.github.io">7Katch.github.io</a>
-      <span>/</span>
-      <span>ADS</span>
-    </div>
-
-    <div class="section-eyebrow">Panoramica del corso</div>
-    <h2 class="section-title">Di cosa parliamo</h2>
-    <p class="section-intro" style="margin-bottom:1.5rem">
-      Esplora le basi dei database, dal design concettuale all'interrogazione tramite SQL. Ogni accordion qui sotto corrisponde a un
-      macro-argomento.
-    </p>
-
-    <!-- Overview grid (dynamically populated) -->
-    <div class="overview-grid" id="overview-grid-container"></div>
-
-    <div class="card-tip" style="margin-top:2rem">
-      <div class="header">
-        <i class="bi bi-lightbulb"></i> Esplora i macro-argomenti
+    <!-- Intestazione editoriale + Ricerca istantanea su ADS_DATA -->
+    <section class="home-masthead hm-enter-1" aria-labelledby="ads-title">
+      <div>
+        <h1 class="home-h1" id="ads-title">Advanced Database Systems</h1>
+        <p class="home-lead">
+          Architettura dei DBMS, progettazione E-R, SQL, indici multidimensionali (kd-tree e Parallel Pkd-tree) e query semantiche basate su LLM con garanzie statistiche in LOTUS.
+        </p>
       </div>
-      <div class="content">
-        <p>Clicca su un macro-argomento per espanderlo e scoprire tutti i sotto-argomenti dettagliati.</p>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="course-search-input"
+            class="search-input"
+            placeholder="Cerca in ADS (es. kdtree, pkd, lotus, acid, sql)..."
+            autocomplete="off"
+            aria-label="Cerca tra i moduli di Advanced Database Systems"
+            aria-controls="course-search-results"
+            aria-expanded="false">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+        <div class="search-results" id="course-search-results" role="listbox" aria-label="Risultati ricerca ADS"></div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <hr class="divider" style="margin-top:2rem">
+    <!-- Griglia moduli dinamica con filtri View Transition -->
+    <section class="courses-section hm-enter-2" aria-labelledby="ads-modules-heading">
+      <div class="courses-toolbar">
+        <h2 class="section-h2" id="ads-modules-heading">Moduli e paper del corso</h2>
 
-  <!-- ACCORDIONS (dynamically populated) -->
-  <div class="acc-section">
-    <div class="divider-label">
-      <span>// esplora argomenti</span>
-    </div>
-    <div class="accordion" id="accordion-container"></div>
-  </div>
+        <div class="filter-bar" role="group" aria-label="Filtra moduli ADS">
+          <button type="button" class="filter-pill is-active" data-filter="all">Tutti</button>
+          <button type="button" class="filter-pill" data-filter="ready">Capitoli &amp; PDF</button>
+          <button type="button" class="filter-pill" data-filter="syllabus">Programma base</button>
+        </div>
+      </div>
 
-  <!-- FOOTER -->
-  <footer style="text-align:center;padding:4rem 2rem;border-top:1px solid var(--border);margin-top:4rem;">
-    <div style="font-family:'JetBrains Mono',monospace;color:var(--text-muted);font-size:0.85rem;">
-      // <a href="https://7Katch.github.io" style="color:var(--text-muted);text-decoration:none;">7Katch.github.io</a> ·
-      ADS
+      <div class="courses-grid" id="course-modules-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="home-footer">
+    <div class="home-footer-inner">
+      <span>7Katch · Advanced Database Systems</span>
+      <nav class="home-footer-links" aria-label="Collegamenti rapidi ADS">
+        <a href="../index.html">Home</a>
+        <a href="argomenti/06-kdtree-intro.html">kd-tree da Zero</a>
+        <a href="argomenti/07-pkd-tree.html">Parallel kd-tree</a>
+        <a href="argomenti/semantic-operators.html">Semantic Operators (LOTUS)</a>
+      </nav>
     </div>
   </footer>
 
-  <script src="../shared/katchkit.js"></script>
+  <script src="../shared/course-index.js"></script>
 </body>
 
 </html>

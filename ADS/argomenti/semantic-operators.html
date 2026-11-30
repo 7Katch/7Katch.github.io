@@ -63,15 +63,81 @@
     <!-- Auto-Generated Navigation Grid & Sidebar (KatchKit Single Source of Truth) -->
     <div class="index-grid" data-prefix="08">
       <ul>
-        <li>Foundations: Model-Data Independence &amp; Guarantees</li>
-        <li>Core Semantic Operators Overview (Sec. 2.4)</li>
-        <li>Semantic Top-k Reference Algorithm (Sec. 2.4)</li>
-        <li>Semantic Group-by Reference Algorithm (Sec. 2.4)</li>
-        <li>Optimizing Semantic Group-by (Sec. 3.3)</li>
-        <li>Optimizing Semantic Top-k (Sec. 3.4)</li>
-        <li>The LOTUS System, Datatypes &amp; API (Sec. 4)</li>
+        <li data-target="section-0">Why Traditional Databases Fail &amp; How LOTUS Wins</li>
+        <li data-target="section-1">Foundations: Model-Data Independence &amp; Guarantees</li>
+        <li data-target="section-2">Core Semantic Operators Overview (Sec. 2.4)</li>
+        <li data-target="section-3">Semantic Top-k Reference Algorithm (Sec. 2.4)</li>
+        <li data-target="section-4">Semantic Group-by Reference Algorithm (Sec. 2.4)</li>
+        <li data-target="section-5">Optimizing Semantic Group-by (Sec. 3.3)</li>
+        <li data-target="section-6">Optimizing Semantic Top-k (Sec. 3.4)</li>
+        <li data-target="section-7">The LOTUS System, Datatypes &amp; API (Sec. 4)</li>
       </ul>
     </div>
+
+    <!-- =================================================================
+         SECTION 0 — MOTIVATION: TRADITIONAL RDBMS VS. LOTUS SEMANTIC ENGINE
+         ================================================================= -->
+    <section class="section-block" id="section-0">
+      <h2>
+        <span class="dot"></span>
+        Why Traditional Databases Fail &amp; How LOTUS Unlocks LLM Power
+        <span class="sub-tag">Motivation</span>
+      </h2>
+
+      <p>
+        Traditional relational databases (RDBMS) excel at exact predicate evaluation over structured columns (<code>WHERE salary &gt; 50000</code>), but they <strong>break down on unstructured text and reasoning queries</strong>. Conversely, naively invoking a massive LLM across every row or stuffing an entire table into one prompt suffers from prohibitive cost, high latency, and long-context hallucinations.
+      </p>
+
+      <!-- ARCHITECTURAL COMPARISON BLOCK DIAGRAM -->
+      <div class="diagram-card">
+        <div class="mermaid-light">
+flowchart LR
+  Q["User Semantic Query: Papers claiming to beat BERT"] --> SQL["Traditional RDBMS (SQL LIKE / Regex)"]
+  Q --> LOTUS["LOTUS Semantic Engine (Langex + Optimizer)"]
+  SQL --> SQLERR["Lexical Failure: Misses Synonyms &amp; Fooled by Negations"]
+  LOTUS --> PROXY["Cheap Embeddings &amp; Small Proxy Cascade"]
+  PROXY --> ORACLE["Batched vLLM Oracle Reasoning (Only When Needed)"]
+  ORACLE --> OUT["Accurate Relational Output w.p. 1 - delta (Up to 1,000x Faster)"]
+  style Q :::purple
+  style SQL :::bad
+  style SQLERR :::bad
+  style LOTUS :::blue
+  style PROXY :::yellow
+  style ORACLE :::blue
+  style OUT :::good
+        </div>
+        <div class="diagram-caption">Figure 0 — Block-level comparison: rigid lexical execution in a traditional RDBMS vs. semantic reasoning with statistical cascades in LOTUS.</div>
+      </div>
+
+      <!-- INTERACTIVE BLOCK-DIAGRAM ANIMATION: RDBMS VS LOTUS -->
+      <div class="sim-container">
+        <div class="sim-header">// INTERACTIVE SIMULATION 0: SENDING A QUERY TO A NORMAL SQL DATABASE VS. LOTUS (STEP-BY-STEP)</div>
+        <div id="sim-rdbms-vs-lotus" class="sim-canvas"></div>
+        <div class="sim-controls">
+          <button type="button" id="btn-intro-prev" class="btn-secondary" onclick="LOTUS_SIMS.intro.prev()">
+            <i class="bi bi-arrow-left"></i> Prev
+          </button>
+          <span class="sim-step-badge">Slide 1 / 4</span>
+          <button type="button" id="btn-intro-next" class="btn-primary" onclick="LOTUS_SIMS.intro.next()">
+            Next <i class="bi bi-arrow-right"></i>
+          </button>
+          <button type="button" id="btn-intro-reset" class="btn-secondary" onclick="LOTUS_SIMS.intro.reset()">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="card-tip">
+        <div class="header">
+          <i class="bi bi-lightning-charge-fill"></i> The Best of Both Worlds: Relational Declarativity + LLM Reasoning
+        </div>
+        <div class="content">
+          <p>
+            As shown in the simulation above, a standard SQL query like <code>WHERE abstract LIKE '%outperform%BERT%'</code> falls into a double trap: it accepts <code>"Fails to outperform BERT"</code> (<strong>false positive</strong> caused by negation blindness) while missing <code>"Surpasses RoBERTa by +3.8 F1"</code> (<strong>false negative</strong> caused by synonym blindness). LOTUS brings <strong>LLM semantic comprehension</strong> inside familiar relational operators—while its query optimizer keeps execution fast and statistically guaranteed.
+          </p>
+        </div>
+      </div>
+    </section>
 
     <!-- =================================================================
          SECTION 1 — FOUNDATIONS (Context from Sec. 2.1 - 2.3)
@@ -110,7 +176,10 @@
           <p>
             Given a semantic operator and its Reference Algorithm under oracle \(M\), an optimization is <strong>correct</strong> if it reduces execution cost (LLM calls / latency) while either being <strong>lossless</strong> or providing a statistical guarantee that a user-specified accuracy target \(\gamma \in [0, 1]\) is met with probability at least \(1 - \delta\):
           </p>
-          <p>$$\mathbb{P}\!\left[\,\text{Accuracy}(\text{Optimized}, \text{Reference}) \ge \gamma\,\right] \ge 1 - \delta$$</p>
+          <p>$$\mathbb{P}\!\left[\,\text{Accuracy}(\text{Optimized}, \text{Reference}) \ge \gamma\,\right] \ge 1 - \delta$$
+            $$\delta : \text{Error probability}$$
+            $$\gamma : \text{accuracy}$$
+          </p>
         </div>
       </div>
     </section>
@@ -232,8 +301,32 @@
             While Quadratic sorting is prohibitively expensive (\(20\text{–}82\times\) more LLM calls and \(&gt;10\times\) slower), comparing <strong>Heap Top-k</strong> vs. <strong>Quick-select Top-k</strong> reveals a key GPU-serving trade-off: Heap Top-k sometimes issues slightly fewer total LLM calls (e.g., <code>241.5</code> vs. <code>448.1</code> on HellaSwag-bench), yet <strong>Quick-select runs 16–32% faster in wall-clock execution time</strong>!
           </p>
           <p>
-            <strong>Why?</strong> Heap insertions require <em>sequential</em> root-to-leaf LLM calls along each heap update path, starving GPU batching. Conversely, each round of <strong>Quick-select</strong> selects a pivot \(p\) and compares <em>all remaining tuples against \(p\) independently in a single parallel batch</em> on vLLM before recursing!
+            <strong>Why?</strong> Heap insertions require <em>sequential</em> root-to-leaf LLM calls along each heap update path, starving GPU batching. Conversely, in <strong>Quick-select</strong>, the \(|T|-1\) comparisons within a round are not independent control-flow threads—they form a <em>single parallel batch of binary Yes/No queries</em> synchronized between CPU and GPU:
           </p>
+          <ol>
+            <li><strong>CPU Batch Preparation:</strong> Given \(|T|\) active rows and a randomly chosen pivot \(p\), the CPU constructs the list of all \(|T|-1\) candidate pairs \([(t_1, p), (t_2, p), \dots]\).</li>
+            <li><strong>Parallel GPU Execution (vLLM):</strong> The CPU dispatches the entire pair list to the GPU at once. Through continuous batching in vLLM, the LLM answers all \(|T|-1\) prompts \(M(\{t_i, p\}, l)\) concurrently, emitting <code>1</code> if \(t_i\) beats \(p\) and <code>0</code> otherwise.</li>
+            <li><strong>Synchronization Barrier &amp; Partitioning:</strong> The CPU waits at a barrier until all \(|T|-1\) binary responses return, routing every row with <code>1</code> into \(S_{\text{better}}\) and every row with <code>0</code> into \(S_{\text{worse}}\).</li>
+            <li><strong>Cardinality Check &amp; Recursion:</strong> Only after the barrier does the CPU compare \(|S_{\text{better}}|\) against \(k\). For example, if \(|S_{\text{better}}| &gt; k\), it immediately discards \(S_{\text{worse}} \cup \{p\}\), picks a new pivot inside \(S_{\text{better}}\), and dispatches a much smaller batch for the next round.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATION: SEMANTIC TOP-K REFERENCE ALGORITHM (SEC. 2.4) -->
+      <div class="sim-container">
+        <div class="sim-header">// INTERACTIVE SIMULATION: CPU BATCH PREPARATION, PARALLEL GPU (vLLM) &amp; BARRIER PARTITIONING (SEC. 2.4)</div>
+        <div id="sim-topk-ref" class="sim-canvas"></div>
+        <div class="sim-controls">
+          <button type="button" id="btn-tkr-prev" class="btn-secondary" onclick="LOTUS_SIMS.topkRef.prev()">
+            <i class="bi bi-arrow-left"></i> Prev
+          </button>
+          <span class="sim-step-badge">Slide 1 / 5</span>
+          <button type="button" id="btn-tkr-next" class="btn-primary" onclick="LOTUS_SIMS.topkRef.next()">
+            Next <i class="bi bi-arrow-right"></i>
+          </button>
+          <button type="button" id="btn-tkr-reset" class="btn-secondary" onclick="LOTUS_SIMS.topkRef.reset()">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset
+          </button>
         </div>
       </div>
     </section>
@@ -265,23 +358,57 @@
       </div>
 
       <p>
-        To make this NP-hard objective tractable while preserving \(O(|T|)\) linear LLM call complexity and avoiding multi-document context overflow, LOTUS defines a <strong>two-stage Reference Algorithm</strong>:
+        To make this NP-hard objective tractable while preserving \(O(|T|)\) linear LLM call complexity and avoiding multi-document context overflow, LOTUS combines <strong>dense vector embeddings</strong> with LLM synthesis in a <strong>two-stage Reference Algorithm</strong>:
       </p>
+
+      <div class="card-def">
+        <div class="header">
+          <i class="bi bi-bounding-box-circles"></i> How Vector Distance &amp; Similarity Work on Text (Embeddings + Sub-Millisecond Math)
+        </div>
+        <div class="content">
+          <p>
+            Vector distance is never computed directly on raw table strings; instead, LOTUS passes short text labels through a lightweight <strong>embedding model</strong> (such as <code>E5</code> or <code>text-embedding-3-small</code>):
+          </p>
+          <ul>
+            <li><strong>From Text to Vector (Embedding):</strong> Given a string such as <code>"Advancements in AI Security"</code>, the embedding model maps it into a fixed-dimension numerical vector \(\vec{v} = [0.12, -0.45, 0.88, \dots] \in \mathbb{R}^d\) (e.g., \(d = 768\) or \(1024\)).</li>
+            <li><strong>Euclidean Distance \(\|\vec{u} - \vec{v}\|_2\):</strong> Classical geometric distance in \(\mathbb{R}^d\), computed in fractions of a millisecond (zero LLM calls) by <strong>k-means</strong> to group vectors into \(C\) clusters and find their mathematical centroids.</li>
+            <li><strong>Cosine Similarity \(\text{sim}(\vec{u}, \vec{v}) = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\|\|\vec{v}\|} \in [-1, 1]\):</strong> Measures the angle between two vectors (the closer to \(+1\), the closer in semantic meaning), reused in Stage 2 to score proximity to discovered centers.</li>
+          </ul>
+        </div>
+      </div>
 
       <ol>
         <li>
-          <strong>Stage 1 — Tractable LLM + Vector Clustering to Discover Centers \(\mu_1, \dots, \mu_C\):</strong>
+          <strong>Stage 1 (Vector Distance Use #1) — Discover \(C\) Group Titles \(\mu_1, \dots, \mu_C\):</strong>
           <ul>
-            <li><em>Semantic Projection:</em> Invoke \(M(t_i, l)\) row-wise across \(t_i \in T\) to predict a fine-grained candidate label \(t'_i\) for each record.</li>
-            <li><em>Vector k-means:</em> Embed all candidate labels \(\{t'_i\}\) into a metric vector space and run fast <strong>k-means clustering</strong> to partition them into \(C\) clusters.</li>
-            <li><em>Center Synthesis:</em> For each cluster \(j \in \{1,\dots,C\}\), sample the top-\(k\) candidate labels closest to the cluster centroid and run a <strong>semantic aggregation</strong> (<code>sem_agg</code>) to synthesize a clean, human-readable group title \(\mu_j\).</li>
+            <li><em>Candidate Label Generation:</em> For every row \(t_i \in T\), the LLM predicts a concise candidate topic label \(t'_i\) (for example, <code>"Malware detection"</code>, <code>"Network intrusion"</code>, or <code>"Robot navigation"</code>).</li>
+            <li><em>Embedding &amp; Euclidean k-means:</em> All candidate labels \(\{t'_i\}\) are embedded into vectors, and <strong>k-means</strong> uses Euclidean distance \(\|\vec{u} - \vec{v}\|_2\) to partition them into \(C\) clusters around mathematical centroids.</li>
+            <li><em>Readable Center Naming (<code>sem_agg</code>):</em> For each cluster \(j\), LOTUS selects the candidate labels closest in vector distance to the centroid and asks the LLM (<code>sem_agg</code>) to summarize them into a clean group title \(\mu_j\) (e.g., <code>"Advancements in AI Security and Malware Detection"</code>).</li>
           </ul>
         </li>
         <li>
           <strong>Stage 2 — Point-wise Oracle Classification:</strong>
-          Given the \(C\) discovered labels \((\mu_1, \dots, \mu_C)\), invoke the oracle LLM independently on every tuple \(M(t_i, (l, \mu_1, \dots, \mu_C))\) to assign its final group label without suffering long-context degradation.
+          Given the \(C\) discovered group titles \((\mu_1, \dots, \mu_C)\), the unoptimized Reference Algorithm invokes the oracle LLM independently on every row \(M(t_i, (l, \mu_1, \dots, \mu_C))\) to assign its final group without long-context degradation.
         </li>
       </ol>
+
+      <!-- INTERACTIVE SIMULATION: SEMANTIC GROUP-BY REFERENCE ALGORITHM (SEC. 2.4) -->
+      <div class="sim-container">
+        <div class="sim-header">// INTERACTIVE SIMULATION: SEMANTIC GROUP-BY REFERENCE ALGORITHM — LONG TEXT TO LLM CASCADE &amp; GROUPING (SEC. 2.4)</div>
+        <div id="sim-groupby-ref" class="sim-canvas"></div>
+        <div class="sim-controls">
+          <button type="button" id="btn-gbr-prev" class="btn-secondary" onclick="LOTUS_SIMS.groupbyRef.prev()">
+            <i class="bi bi-arrow-left"></i> Prev
+          </button>
+          <span class="sim-step-badge">Slide 1 / 5</span>
+          <button type="button" id="btn-gbr-next" class="btn-primary" onclick="LOTUS_SIMS.groupbyRef.next()">
+            Next <i class="bi bi-arrow-right"></i>
+          </button>
+          <button type="button" id="btn-gbr-reset" class="btn-secondary" onclick="LOTUS_SIMS.groupbyRef.reset()">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- =================================================================
@@ -295,24 +422,24 @@
       </h2>
 
       <p>
-        In the Reference Algorithm for <code>sem_group_by</code>, Stage 1 label discovery is already fast (e.g., <code>44.03s</code> on 647 ArXiv papers), whereas Stage 2 incurs \(|T|\) expensive multi-choice LLM classification calls with a large oracle model (such as Llama-3-70B). Section 3.3 introduces a <strong>statistically guaranteed proxy cascade</strong> that accelerates Stage 2 while ensuring classification accuracy \(\ge \gamma\) with probability at least \(1 - \delta\).
+        In the Reference Algorithm for <code>sem_group_by</code>, Stage 1 label discovery is already fast (e.g., <code>44.03s</code> on 647 ArXiv papers), whereas Stage 2 incurs \(|T|\) expensive multi-choice LLM classification calls with a large oracle model (such as Llama-3-70B). Section 3.3 introduces a <strong>statistically guaranteed proxy cascade</strong> (<strong>Vector Distance Use #2</strong>) that accelerates Stage 2 while ensuring classification accuracy \(\ge \gamma\) with probability at least \(1 - \delta\).
       </p>
 
       <div class="card-def">
         <div class="header">
-          <i class="bi bi-sliders"></i> Zero-Overhead Embedding Proxy &amp; Learned Threshold \(\tau\)
+          <i class="bi bi-sliders"></i> Vector Distance Use #2: Reusing Stage 1 Embeddings with Learned Threshold \(\tau\)
         </div>
         <div class="content">
           <p>
-            LOTUS keeps Stage 1 unchanged to obtain \(\mu_1, \dots, \mu_C\), and reuses the <strong>embeddings already constructed during Stage 1 clustering</strong> to define a cheap similarity proxy score between each tuple's candidate label \(t'_i\) and each discovered center \(\mu_j\):
+            Instead of immediately calling the expensive LLM on every row in Stage 2, LOTUS <strong>reuses the candidate label embeddings already computed in Stage 1</strong> and measures Cosine similarity between each row's candidate label \(t'_i\) and each discovered center \(\mu_j\):
           </p>
-          <p>$$A(t_i, \mu_j) = \text{sim}(t'_i, \mu_j)$$</p>
+          <p>$$A(t_i, \mu_j) = \text{sim}(t'_i, \mu_j) = \frac{\vec{t}'_i \cdot \vec{\mu}_j}{\|\vec{t}'_i\|\,\|\vec{\mu}_j\|}$$</p>
           <p>
-            Using a small <strong>uniform random sample</strong> \(S \subseteq T\) labeled by the oracle \(M\), LOTUS runs the statistical threshold estimation procedure (<code>PT_threshold_estimation</code> from Algorithm 1, applying Central Limit Theorem confidence bounds) to learn a cutoff \(\tau\):
+            Using a small <strong>uniform random sample</strong> \(S \subseteq T\) labeled by the oracle \(M\), LOTUS runs <code>PT_threshold_estimation</code> (Algorithm 1, via Central Limit Theorem confidence bounds) to learn a similarity cutoff \(\tau\):
           </p>
           <ul>
-            <li><strong>Fast Proxy Path (\(A(t_i, \mu_j) &gt; \tau\)):</strong> Directly assign center \(\mu_j\) as the tuple's group label with <strong>zero oracle LLM calls</strong>.</li>
-            <li><strong>Oracle Fallback Path (\(\max_j A(t_i, \mu_j) \le \tau\)):</strong> Defer ambiguous boundary tuples to the expensive oracle classification call \(M(t_i, (l, \mu_1, \dots, \mu_C))\).</li>
+            <li><strong>Fast Proxy Path (\(A(t_i, \mu_j) &gt; \tau\)):</strong> The vector sits tight inside cluster \(\mu_j\) (e.g., <code>"Malware detection"</code> vs. <code>"AI Security &amp; Malware"</code>)—assign \(\mu_j\) immediately at <strong>zero LLM cost</strong>.</li>
+            <li><strong>Oracle Fallback Path (\(\max_j A(t_i, \mu_j) \le \tau\)):</strong> The row lies halfway between two clusters (e.g., <code>"Secure drone navigation"</code> between <em>AI Security</em> and <em>Robotics</em>)—invoke the Oracle LLM \(M(t_i, (l, \mu_1, \dots, \mu_C))\) for high-precision disambiguation.</li>
           </ul>
         </div>
       </div>
@@ -328,15 +455,15 @@
         </div>
       </div>
 
-      <!-- INTERACTIVE SIMULATION 2: GROUP-BY CASCADE -->
+      <!-- INTERACTIVE SIMULATION: OPTIMIZED GROUP-BY THRESHOLD CASCADE (SEC. 3.3) -->
       <div class="sim-container">
-        <div class="sim-header">// INTERACTIVE SIMULATION 1: SEMANTIC GROUP-BY 2-STAGE CLUSTERING &amp; THRESHOLD CASCADE (SEC. 2.4 &amp; 3.3)</div>
+        <div class="sim-header">// INTERACTIVE SIMULATION: OPTIMIZING SEMANTIC GROUP-BY — VECTOR REUSE &amp; COSINE THRESHOLD CASCADE (SEC. 3.3)</div>
         <div id="sim-groupby-cascade" class="sim-canvas"></div>
         <div class="sim-controls">
           <button type="button" id="btn-gb-prev" class="btn-secondary" onclick="LOTUS_SIMS.groupby.prev()">
             <i class="bi bi-arrow-left"></i> Prev
           </button>
-          <span class="sim-step-badge">Slide 1 / 5</span>
+          <span class="sim-step-badge">Slide 1 / 6</span>
           <button type="button" id="btn-gb-next" class="btn-primary" onclick="LOTUS_SIMS.groupby.next()">
             Next <i class="bi bi-arrow-right"></i>
           </button>

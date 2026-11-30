@@ -60,15 +60,117 @@
     { course: 'FCA · 02', title: 'Sistemi a Decisione e Tempo Discreto', href: 'FCA/argomenti/02-decisione-td.html', keys: 'differenze z-trasformata campionamento' }
   ];
 
-  /* ── 1. INTERACTIVE SHOWCASE SLIDER (Slide + Fade-in/Fade-out) ── */
-  function initShowcaseCarousel() {
-    const slides = Array.from(document.querySelectorAll('.showcase-slide'));
-    const tabs = Array.from(document.querySelectorAll('.showcase-tab'));
+  /* ── 1. INTERACTIVE SHOWCASE SLIDER (Loaded from JSON, latest 4 events) ── */
+  function buildShowcaseSlide(ev, isFirst) {
+    const article = document.createElement('article');
+    article.className = `showcase-slide ${ev.theme || 'theme-lotus'}${isFirst ? ' is-active' : ''}`;
+    article.inert = !isFirst;
+
+    const left = document.createElement('div');
+
+    const badge = document.createElement('span');
+    badge.className = 'showcase-badge';
+    if (ev.badgeIcon) {
+      const icon = document.createElement('i');
+      icon.className = `bi ${ev.badgeIcon}`;
+      icon.setAttribute('aria-hidden', 'true');
+      badge.appendChild(icon);
+    }
+    const badgeLabel = ev.date ? `${ev.badge || 'Novità'} · ${ev.date}` : (ev.badge || 'Novità');
+    badge.appendChild(document.createTextNode(` ${badgeLabel}`));
+
+    const h2 = document.createElement('h2');
+    h2.className = 'showcase-title';
+    h2.textContent = ev.title || '';
+
+    const p = document.createElement('p');
+    p.className = 'showcase-desc';
+    p.textContent = ev.desc || '';
+
+    const cta = document.createElement('a');
+    cta.href = ev.href || '#';
+    cta.className = 'showcase-cta';
+    const ctaText = document.createElement('span');
+    ctaText.textContent = ev.ctaText || 'Apri modulo';
+    const ctaIcon = document.createElement('i');
+    ctaIcon.className = 'bi bi-arrow-right';
+    ctaIcon.setAttribute('aria-hidden', 'true');
+    cta.append(ctaText, ctaIcon);
+
+    left.append(badge, h2, p, cta);
+
+    const graphic = document.createElement('div');
+    graphic.className = 'showcase-graphic';
+    graphic.setAttribute('aria-hidden', 'true');
+
+    (ev.metrics || []).forEach((m) => {
+      const row = document.createElement('div');
+      row.className = 'sg-row';
+      const lbl = document.createElement('span');
+      lbl.textContent = m.label || '';
+      const tag = document.createElement('span');
+      tag.className = `sg-tag ${m.color || 'cyan'}`;
+      tag.textContent = m.tag || '';
+      row.append(lbl, tag);
+      graphic.appendChild(row);
+    });
+
+    article.append(left, graphic);
+    return article;
+  }
+
+  function buildShowcaseTab(ev, idx) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'showcase-tab';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+
+    const dot = document.createElement('span');
+    dot.className = `tab-dot ${ev.dotColor || 'violet'}`;
+    btn.append(dot, document.createTextNode(ev.tabLabel || `0${idx + 1}`));
+    return btn;
+  }
+
+  async function initShowcaseCarousel() {
+    const wrap = document.getElementById('showcase-wrap');
+    const stage = document.getElementById('showcase-stage');
+    const tabsWrap = document.getElementById('showcase-tabs');
     const prevBtn = document.getElementById('sc-prev');
     const nextBtn = document.getElementById('sc-next');
     const pauseBtn = document.getElementById('sc-pause');
-    const wrap = document.querySelector('.showcase-wrap');
-    if (!slides.length) return;
+    if (!wrap || !stage || !tabsWrap) return;
+
+    const src = wrap.getAttribute('data-events-src') || 'shared/showcase-events.json';
+    let events = [];
+    try {
+      const res = await fetch(src);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const raw = await res.json();
+      if (Array.isArray(raw)) {
+        events = raw.slice(0, 4);
+      }
+    } catch (err) {
+      console.error('Unable to load showcase JSON:', err);
+      return;
+    }
+
+    if (!events.length) return;
+
+    stage.innerHTML = '';
+    tabsWrap.innerHTML = '';
+
+    const slides = events.map((ev, i) => {
+      const el = buildShowcaseSlide(ev, i === 0);
+      stage.appendChild(el);
+      return el;
+    });
+
+    const tabs = events.map((ev, i) => {
+      const tb = buildShowcaseTab(ev, i);
+      tabsWrap.appendChild(tb);
+      return tb;
+    });
 
     let current = 0;
     let paused = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -99,7 +201,6 @@
 
     const syncPauseUI = () => {
       if (!pauseBtn) return;
-      // Per WCAG 2.2.2 & modern-web-guidance: change label between Pause and Play without aria-pressed
       pauseBtn.setAttribute('aria-label', paused ? 'Avvia scorrimento slide' : 'Metti in pausa slide');
       pauseBtn.setAttribute('title', paused ? 'Avvia scorrimento slide' : 'Metti in pausa slide');
       pauseBtn.innerHTML = paused
@@ -122,10 +223,6 @@
       }, 5200);
     };
 
-    // Initialize inert state
-    slides.forEach((sl, i) => {
-      sl.inert = i !== 0;
-    });
     syncPauseUI();
     startAuto();
 
@@ -153,11 +250,10 @@
       else startAuto();
     });
 
-    // Pause while hovering or focusing inside showcase
-    wrap?.addEventListener('pointerenter', stopAuto);
-    wrap?.addEventListener('pointerleave', startAuto);
-    wrap?.addEventListener('focusin', stopAuto);
-    wrap?.addEventListener('focusout', startAuto);
+    wrap.addEventListener('pointerenter', stopAuto);
+    wrap.addEventListener('pointerleave', startAuto);
+    wrap.addEventListener('focusin', stopAuto);
+    wrap.addEventListener('focusout', startAuto);
   }
 
   /* ── 2. CATEGORY FILTER WITH VIEW TRANSITION CROSSFADE ────── */
